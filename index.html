@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="standart">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>Terraforming Mars — 80 Kartlık Bilgi ve Strateji Atlası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="standart"] {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --on-positive: #071b13;
+      --warning: #e0a94f;
+      --focus: #dfaa5b;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 540ms;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 40%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --mint-border: color-mix(in srgb, var(--positive) 38%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --coral-border: color-mix(in srgb, var(--data-4) 40%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+    }
+
+    /* TEMA 2: AÇIK */
+    [data-theme="acik"] {
+      color-scheme: light;
+      --background: #f5f2eb;
+      --surface-container-low: #ebe6dc;
+      --surface-container: #ffffff;
+      --surface-container-high: #e4dfd3;
+      --on-surface: #1c222d;
+      --on-surface-variant: #525d70;
+      --outline: #b8b1a3;
+      --outline-variant: #d9d3c7;
+      --primary: #b5651d;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebd9;
+      --on-primary-container: #5c3008;
+      --secondary: #687385;
+      --tertiary: #1e6b8c;
+      --error: #c93b3b;
+      --on-error: #ffffff;
+      --positive: #1d8757;
+      --on-positive: #ffffff;
+      --warning: #b87a14;
+      --focus: #b5651d;
+      --panel-highlight: 0 2px 8px rgba(28, 34, 45, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(181, 101, 29, 0.08), transparent 45%);
+    }
+
+    /* TEMA 3: KOYU (Saf Antrasit / Obsidian) */
+    [data-theme="koyu"] {
+      color-scheme: dark;
+      --background: #0d0d0f;
+      --surface-container-low: #141417;
+      --surface-container: #1b1b20;
+      --surface-container-high: #25252c;
+      --on-surface: #ededf0;
+      --on-surface-variant: #9898a6;
+      --outline: #3f3f4a;
+      --outline-variant: #292930;
+      --primary: #e07a5f;
+      --on-primary: #140805;
+      --primary-container: #2e1b16;
+      --on-primary-container: #f5c6b8;
+      --secondary: #71717a;
+      --tertiary: #8ab4f8;
+      --error: #f28b82;
+      --on-error: #1f0705;
+      --positive: #6dd58c;
+      --on-positive: #06210e;
+      --warning: #f2b84b;
+      --focus: #e07a5f;
+      --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(224, 122, 95, 0.09), transparent 45%);
+    }
+
+    /* TEMA 4: MAVİ (Derin Okyanus & Buzul) */
+    [data-theme="mavi"] {
+      color-scheme: dark;
+      --background: #061826;
+      --surface-container-low: #092236;
+      --surface-container: #0d2d47;
+      --surface-container-high: #133b5c;
+      --on-surface: #e6f4fa;
+      --on-surface-variant: #8cb6d1;
+      --outline: #29628a;
+      --outline-variant: #17415e;
+      --primary: #38bdf8;
+      --on-primary: #041521;
+      --primary-container: #0c3652;
+      --on-primary-container: #bae6fd;
+      --secondary: #5c89a8;
+      --tertiary: #67e8f9;
+      --error: #fb7185;
+      --on-error: #24060c;
+      --positive: #34d399;
+      --on-positive: #042117;
+      --warning: #fbbf24;
+      --focus: #38bdf8;
+      --panel-highlight: inset 0 1px 0 rgba(186, 230, 253, 0.07);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.12), transparent 45%);
+    }
+
+    /* TEMA 5: İLKBAHAR (Terraforming Yeşili & Çiçek) */
+    [data-theme="ilkbahar"] {
+      color-scheme: light;
+      --background: #f1f7f2;
+      --surface-container-low: #e4efe6;
+      --surface-container: #ffffff;
+      --surface-container-high: #d7e7da;
+      --on-surface: #162b1e;
+      --on-surface-variant: #476652;
+      --outline: #98bda3;
+      --outline-variant: #c4dccb;
+      --primary: #247a4d;
+      --on-primary: #ffffff;
+      --primary-container: #dcf2e5;
+      --on-primary-container: #12452a;
+      --secondary: #5c7d67;
+      --tertiary: #c95d63;
+      --error: #c93b3b;
+      --on-error: #ffffff;
+      --positive: #1d8757;
+      --on-positive: #ffffff;
+      --warning: #b87a14;
+      --focus: #247a4d;
+      --panel-highlight: 0 2px 8px rgba(22, 43, 30, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(36, 122, 77, 0.1), transparent 45%);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-medium) var(--ease-out), color var(--dur-medium) var(--ease-out);
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .brand-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .brand-link:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--primary);
+    }
+
+    .hero-top-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    /* Theme Switcher Dropdown */
+    .theme-switcher {
+      position: relative;
+      display: inline-block;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 34px;
+      padding: 0.35rem 0.75rem;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .theme-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .theme-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 175px;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      padding: 0.35rem;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .theme-menu[hidden] {
+      display: none;
+    }
+
+    .theme-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      background: transparent;
+      border: none;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .theme-option:hover {
+      background: var(--surface-container-high);
+    }
+
+    .theme-option[aria-checked="true"] {
+      background: var(--brass-tint);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .theme-swatch-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.4);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-title em {
+      color: var(--primary);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+
+    /* Telemetry KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-value.accent-mint { color: var(--positive); }
+    .kpi-value.accent-brass { color: var(--primary); }
+    .kpi-value.accent-sky { color: var(--tertiary); }
+
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-medium) var(--ease-out);
+    }
+
+    .progress-fill-segmented {
+      display: flex;
+      height: 8px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .seg-learned {
+      background: var(--positive);
+      transition: width var(--dur-medium) var(--ease-out);
+    }
+
+    .seg-review {
+      background: var(--primary);
+      transition: width var(--dur-medium) var(--ease-out);
+    }
+
+    /* Controls Deck */
+    .controls-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .controls-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      padding: var(--space-sm) var(--space-md);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+
+    .select-input {
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+
+    .search-input:hover, .select-input:hover {
+      border-color: var(--tertiary);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: var(--space-sm);
+      margin-left: var(--space-xs);
+      color: var(--on-surface-variant);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: var(--space-xs);
+      min-width: 36px;
+      min-height: 36px;
+      background: transparent;
+      border: none;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .clear-search-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+
+    .clear-search-btn[hidden] {
+      display: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    .btn-active {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .btn-danger-armed {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Category Filter Strip */
+    .category-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .cat-chip:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .cat-chip[aria-pressed="true"] {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .cat-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--sky-tint);
+      border: 1px solid var(--sky-border);
+      padding: 1px var(--space-xs);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-chip[aria-pressed="true"] .cat-count {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Results status bar */
+    .status-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .results-summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.03em;
+    }
+
+    .results-summary strong {
+      color: var(--on-surface);
+    }
+
+    /* Card Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* 3D Flip Card Architecture */
+    .card-wrapper {
+      container-type: inline-size;
+      perspective: 1400px;
+    }
+
+    .flashcard {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform var(--dur-long) cubic-bezier(0.22, 1, 0.36, 1);
+      display: grid;
+      will-change: transform;
+    }
+
+    .flashcard.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 295px;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .card-face:hover {
+      border-color: var(--outline);
+    }
+
+    .card-face-front {
+      z-index: 2;
+      transform: rotateY(0deg);
+      cursor: pointer;
+    }
+
+    .card-face-back {
+      transform: rotateY(180deg);
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+      pointer-events: none;
+    }
+
+    .flashcard.is-flipped .card-face-front {
+      pointer-events: none;
+    }
+
+    .flashcard.is-flipped .card-face-back {
+      pointer-events: auto;
+      z-index: 3;
+    }
+
+    /* Status borders on cards */
+    .card-wrapper[data-status="learned"] .card-face {
+      border-color: var(--mint-border);
+    }
+    .card-wrapper[data-status="review"] .card-face {
+      border-color: var(--brass-border);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .card-meta-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .card-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-cat {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.4;
+    }
+
+    .badge-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      line-height: 1.4;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      background: var(--background);
+    }
+
+    .badge-status.status-learned {
+      background: var(--mint-tint);
+      border-color: var(--mint-border);
+      color: var(--positive);
+    }
+
+    .badge-status.status-review {
+      background: var(--brass-tint);
+      border-color: var(--brass-border);
+      color: var(--primary);
+    }
+
+    .card-front-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: auto 0;
+    }
+
+    .card-question {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .card-cue {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .flip-prompt {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-compact:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Back face specifics */
+    .card-back-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .short-answer-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .section-tag {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .short-answer-text {
+      margin: 0;
+      font-size: var(--body-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Accordion inside card back */
+    .accordion-toggle {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-toggle:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .accordion-chevron {
+      display: inline-flex;
+      transition: transform var(--dur-short) var(--ease-out);
+      color: var(--primary);
+    }
+
+    .accordion-toggle[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .accordion-content[hidden] {
+      display: none;
+    }
+
+    .detail-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .detail-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    .tip-box {
+      background: var(--primary-container);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .tip-tag {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .tip-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-primary-container);
+      line-height: 1.55;
+    }
+
+    .back-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .learning-btns {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .btn-status {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-status:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .btn-status.is-learned {
+      background: var(--mint-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .btn-status.is-review {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Focused Study Deck Mode */
+    .study-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .study-stage[hidden], .cards-grid[hidden], .empty-state[hidden] {
+      display: none;
+    }
+
+    .study-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .study-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .study-shortcuts {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    @container (max-width: 360px) {
+      .card-face {
+        padding: var(--space-md);
+      }
+      .back-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .learning-btns {
+        justify-content: stretch;
+      }
+      .btn-status {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .controls-top-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .action-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-group {
+        justify-content: stretch;
+      }
+      .btn-group .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <span class="coord-label">
+          <a href="https://maviblue.win" class="brand-link" target="_blank" rel="noopener noreferrer">MAVİBLUE</a> STÜDYO · MARS DÜNYALAŞTIRMA KOMİTESİ · ARŞİV KODU TM-80
+        </span>
+
+        <div class="hero-top-right">
+          <span class="coord-label" id="sync-status-label">OTURUM HAZIR</span>
+
+          <!-- Tema Seçici -->
+          <div class="theme-switcher" id="theme-switcher">
+            <button type="button" class="theme-btn" id="theme-toggle-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleThemeMenu(event)">
+              <span class="theme-dot"></span>
+              <span id="current-theme-label">Tema: Standart</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="theme-menu" id="theme-menu" role="menu" hidden>
+              <button type="button" class="theme-option" role="menuitemradio" data-theme-val="standart" aria-checked="true" onclick="setTheme('standart')">
+                <span class="theme-swatch-group"><span class="swatch" style="background:#0a101d; border-color:#dfaa5b;"></span>Standart</span>
+                <span>✓</span>
+              </button>
+              <button type="button" class="theme-option" role="menuitemradio" data-theme-val="acik" aria-checked="false" onclick="setTheme('acik')">
+                <span class="theme-swatch-group"><span class="swatch" style="background:#f5f2eb; border-color:#b5651d;"></span>Açık</span>
+                <span></span>
+              </button>
+              <button type="button" class="theme-option" role="menuitemradio" data-theme-val="koyu" aria-checked="false" onclick="setTheme('koyu')">
+                <span class="theme-swatch-group"><span class="swatch" style="background:#0d0d0f; border-color:#e07a5f;"></span>Koyu</span>
+                <span></span>
+              </button>
+              <button type="button" class="theme-option" role="menuitemradio" data-theme-val="mavi" aria-checked="false" onclick="setTheme('mavi')">
+                <span class="theme-swatch-group"><span class="swatch" style="background:#061826; border-color:#38bdf8;"></span>Mavi</span>
+                <span></span>
+              </button>
+              <button type="button" class="theme-option" role="menuitemradio" data-theme-val="ilkbahar" aria-checked="false" onclick="setTheme('ilkbahar')">
+                <span class="theme-swatch-group"><span class="swatch" style="background:#f1f7f2; border-color:#247a4d;"></span>İlkbahar</span>
+                <span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="hero-title">Terraforming Mars: <em>80 Kartlık</em> Bilgi ve Strateji Atlası</h1>
+      <p class="deck-brass">KURAL KİTAPÇIĞI · STANDART PROJELER · KÜRESEL PARAMETRELER · MİLATLAR &amp; ÖDÜLLER · REKABETÇİ TAKTİKLER</p>
+      <p class="hero-lede">
+        Mars'ı yaşanabilir bir gezegene dönüştürürken bilmeniz gereken tüm kuralları, sembolleri, puanlama formüllerini ve kazanma stratejilerini 80 etkileşimli bilgi kartında keşfedin. Kartları çevirin, detaylı açıklamaları ve stratejik ipuçlarını açın, öğrenme durumunuzu kaydedin.
+      </p>
+    </header>
+
+    <!-- KPI Telemetry Strip -->
+    <section class="kpi-grid" aria-label="Öğrenme Durumu Özeti">
+      <div class="panel kpi-card">
+        <span class="kpi-label">Toplam Bilgi Kartı</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value" id="kpi-total">80</span>
+          <span class="kpi-sub" id="kpi-visible-note">80 görüntüleniyor</span>
+        </div>
+        <div class="progress-fill-segmented" aria-hidden="true">
+          <div class="seg-learned" id="seg-learned" style="width: 0%;"></div>
+          <div class="seg-review" id="seg-review" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="panel kpi-card">
+        <span class="kpi-label">Öğrenilen Kartlar</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value accent-mint" id="kpi-learned">0</span>
+          <span class="kpi-sub" id="kpi-learned-pct">%0 tamamlandı</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="bar-learned" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="panel kpi-card">
+        <span class="kpi-label">Tekrar Edilecek</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value accent-brass" id="kpi-review">0</span>
+          <span class="kpi-sub">öncelikli pekiştirme</span>
+        </div>
+        <span class="kpi-sub" id="kpi-review-note">Henüz işaretlenmedi</span>
+      </div>
+
+      <div class="panel kpi-card">
+        <span class="kpi-label">Kalan Kartlar</span>
+        <div class="kpi-value-row">
+          <span class="kpi-value accent-sky" id="kpi-unseen">80</span>
+          <span class="kpi-sub">incelenmeyi bekliyor</span>
+        </div>
+        <span class="kpi-sub">7 ana kategori</span>
+      </div>
+    </section>
+
+    <!-- Filter & Search Control Deck -->
+    <section class="controls-panel" aria-label="Filtre ve Çalışma Kontrolleri">
+      <div class="controls-top-grid">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Kartlarda Ara (Başlık, Kural, Sembol, Strateji veya #No)</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input type="text" id="search-input" class="search-input" placeholder="Örn: Titanyum, Milat, Oksijen, #42..." oninput="handleSearchInput(this.value)">
+            <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Aramayı temizle" onclick="clearSearch()" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="status-filter">Öğrenme Durumu Filtresi</label>
+          <select id="status-filter" class="select-input" onchange="handleStatusFilterChange(this.value)">
+            <option value="all">Tüm Durumlar</option>
+            <option value="unseen">Henüz İncelenmedi</option>
+            <option value="review">Tekrar Et</option>
+            <option value="learned">Öğrenildi</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Görünüm Modu</span>
+          <div class="btn-group">
+            <button type="button" id="btn-mode-grid" class="btn btn-active" onclick="setViewMode('grid')">Kart Izgarası</button>
+            <button type="button" id="btn-mode-study" class="btn" onclick="setViewMode('study')">Tekli Çalışma</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Kategori Filtreleri (80 Kart)</span>
+        <div class="category-strip" id="category-strip" role="group" aria-label="Kategori Seçimi"></div>
+      </div>
+
+      <div class="action-row">
+        <div class="btn-group">
+          <button type="button" class="btn" onclick="flipAllVisible(true)">Görünenleri Arka Yüze Çevir</button>
+          <button type="button" class="btn" onclick="flipAllVisible(false)">Görünenleri Ön Yüze Döndür</button>
+          <button type="button" class="btn" onclick="shuffleVisibleCards()">Kartları Karıştır</button>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="btn-reset-progress" class="btn" onclick="handleResetProgress(this)">İlerlemeyi Sıfırla</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-toolbar">
+      <div class="results-summary" id="results-summary">
+        Gösterilen: <strong>80 / 80</strong> kart · Tüm Kategoriler
+      </div>
+      <div class="coord-label" id="active-filter-badge">FİLTRE: TÜMÜ</div>
+    </div>
+
+    <!-- Grid View -->
+    <main id="cards-grid" class="cards-grid" aria-live="polite"></main>
+
+    <!-- Single Focused Study Mode -->
+    <section id="study-stage" class="study-stage" aria-label="Tekli Çalışma Modu" hidden>
+      <div class="study-nav-bar">
+        <button type="button" id="study-prev-btn" class="btn" onclick="stepStudyCard(-1)">Önceki Kart</button>
+        <span class="study-counter" id="study-counter">Kart 1 / 80</span>
+        <button type="button" id="study-next-btn" class="btn btn-primary" onclick="stepStudyCard(1)">Sonraki Kart</button>
+      </div>
+      <div id="study-card-slot"></div>
+      <p class="study-shortcuts">Klavye Kısayolları: Boşluk / Enter = Çevir · Sol / Sağ Ok = Gezin · 1 = Öğrenildi · 2 = Tekrar Et</p>
+    </section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="empty-state" hidden>
+      <h3>Eşleşen Bilgi Kartı Bulunamadı</h3>
+      <p>Seçtiğiniz kategori, öğrenme durumu veya arama terimiyle eşleşen kart yok. Tüm 80 kartı yeniden görmek için filtreleri sıfırlayabilirsiniz.</p>
+      <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Tüm Filtreleri Temizle</button>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Kaynakça:</strong> Terraforming Mars Resmi Türkçe Kural Kitapçığı (NeoTroy Games), Jacob Fryxelius Temel Oyun Kuralları, Ekşi Şeyler / Sleeve Kings Rekabetçi Kazanma Stratejileri ve Boardgamecolony Kural Rehberi.
+      </div>
+      <div class="footer-mono">80 / 80 KART DOĞRULANDI</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const THEME_NAMES = {
+      standart: 'Standart',
+      acik: 'Açık',
+      koyu: 'Koyu',
+      mavi: 'Mavi',
+      ilkbahar: 'İlkbahar'
+    };
+
+    function setTheme(themeKey) {
+      if (!THEME_NAMES[themeKey]) themeKey = 'standart';
+      document.documentElement.setAttribute('data-theme', themeKey);
+      const labelEl = document.getElementById('current-theme-label');
+      if (labelEl) labelEl.textContent = `Tema: ${THEME_NAMES[themeKey]}`;
+
+      document.querySelectorAll('.theme-option').forEach(function (btn) {
+        const isSelected = btn.getAttribute('data-theme-val') === themeKey;
+        btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        const checkSpan = btn.lastElementChild;
+        if (checkSpan) checkSpan.textContent = isSelected ? '✓' : '';
+      });
+
+      closeThemeMenu();
+      try {
+        localStorage.setItem('tm_atlas_theme', themeKey);
+      } catch (e) {}
+    }
+
+    function toggleThemeMenu(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('theme-menu');
+      const btn = document.getElementById('theme-toggle-btn');
+      if (!menu || !btn) return;
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeThemeMenu();
+      }
+    }
+
+    function closeThemeMenu() {
+      const menu = document.getElementById('theme-menu');
+      const btn = document.getElementById('theme-toggle-btn');
+      if (menu) menu.setAttribute('hidden', '');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('click', function (e) {
+      const switcher = document.getElementById('theme-switcher');
+      if (switcher && !switcher.contains(e.target)) {
+        closeThemeMenu();
+      }
+    });
+
+    const CATEGORIES = [
+      { id: 'all', label: `Tümü` },
+      { id: 'Kurallar', label: `Kurallar` },
+      { id: 'Standart Projeler', label: `Standart Projeler` },
+      { id: 'Küresel Parametreler', label: `Küresel Parametreler` },
+      { id: 'Milatlar ve Ödüller', label: `Milatlar ve Ödüller` },
+      { id: 'Kart Türleri ve Simgeler', label: `Kart Türleri ve Simgeler` },
+      { id: 'Tur ve Aksiyon Zamanlaması', label: `Tur ve Aksiyon Zamanlaması` },
+      { id: 'Oyun Sonu Puanlama ve Stratejiler', label: `Oyun Sonu Puanlama ve Stratejiler` }
+    ];
+
+    const CARDS_DATA = [
+      // ================= 1. KURALLAR (1-14) =================
+      {
+        id: 1,
+        category: `Kurallar`,
+        question: `Terraforming Mars oyununda temel amaç ve zafer koşulu nedir?`,
+        cue: `Dünyalaştırma süreci ile Zafer Puanı ilişkisi`,
+        shortAnswer: `Üç küresel parametreyi (Oksijen, Sıcaklık, Okyanus) hedefe ulaştırarak Mars'ı yaşanabilir hale getirmek ve oyun sonunda en çok Zafer Puanı (ZP) toplamaktır.`,
+        detail: `2300'lü yıllarda Dünya Hükümeti'nin fonladığı dev şirketlerden birini yönetirsiniz. Oyun, oksijen %14'e, sıcaklık +8°C'ye ve okyanus sayısı 9 karoya ulaştığında sona erer. Kazanan yalnızca en hızlı dünyalaştıran değil; DD, harita karoları, milatlar, ödüller ve kartlardan gelen toplam ZP'si en yüksek olan oyuncudur.`,
+        tip: `Dünyalaştırma hızını kontrol etmek elinizdedir: Üretim motorunuz güçlüyse oyunu uzatmaya, erken DD liderliğiniz varsa parametreleri hızla kapatmaya çalışın.`
+      },
+      {
+        id: 2,
+        category: `Kurallar`,
+        question: `Oyuncular oyuna kaç Dünyalaştırma Derecesi (DD / TR) ile başlar?`,
+        cue: `Standart oyun ile Solo mod arasındaki DD başlangıç farkı`,
+        shortAnswer: `2–5 oyunculu standart oyunda tüm oyuncular 20 DD ile başlar; tek kişilik (Solo) modda ise 14 DD ile başlanır.`,
+        detail: `DD göstergesi aynı anda hem temel Zafer Puanınızı hem de her nesil alacağınız taban MegaKredi (M€) gelirinizi belirler. Dolayısıyla 20 DD ile başlayan bir oyuncu, henüz hiç M€ üretimi kurmasa bile ilk üretim aşamasında 20 M€ gelir elde eder. Solo oyunda ise zorluk gereği 14 DD başlangıcı verilir.`,
+        tip: `Başlangıçta DD'nizi 20'den 25'e çıkarmak hem kalıcı +5 ZP hem de her nesil fazladan +5 M€ nakit akışı demektir.`
+      },
+      {
+        id: 3,
+        category: `Kurallar`,
+        question: `Standart oyunda başlangıç kaynak üretim seviyeleri nasıl kurulur?`,
+        cue: `Oyuncu sahasındaki 6 üretim göstergesi`,
+        shortAnswer: `2–5 kişilik standart oyunda her oyuncu 6 kaynağın tamamında (M€, Çelik, Titanyum, Bitki, Enerji, Isı) 1 üretimle başlar.`,
+        detail: `Kurulum sırasında oyuncu sahasındaki altı üretim çizelgesinin '1' kutucuğuna renkli oyuncu markaları yerleştirilir. Bu kural oyunu öğrenmeyi ve erken ekonomiyi hızlandırır. Kurumsal Çağ (Şirketler Çağı) varyantında veya Solo modda ise tüm oyuncular 0 üretimle başlar.`,
+        tip: `Standart oyundaki +1 başlangıç üretimleri sayesinde 8. nesil civarında bitki ve ısı birikimi otomatik desteklenir; Şirketler Çağı'nda ise ilk eldeki üretim kartları çok daha değerlidir.`
+      },
+      {
+        id: 4,
+        category: `Kurallar`,
+        question: `Başlangıç Şirketi (Beginner Corporation) kartı kimlere ve hangi koşullarla verilir?`,
+        cue: `Yeni oyuncular için basitleştirilmiş kurulum kuralı`,
+        shortAnswer: `Oyunu ilk kez oynayanlara 2 normal şirket yerine verilir; 42 M€ ve dağıtılan 10 proje kartının tamamını bedava elde tutma hakkı sağlar.`,
+        detail: `Deneyimli oyuncular dağıtılan 10 kartın her biri için 3 M€ ödemek zorundadır. Başlangıç Şirketi ile oynayan yeni oyuncu ise 42 M€ nakitle başlar ve elindeki 10 kart için hiç para ödemez; ancak bu şirketin özel bir pasif yeteneği veya hamlesi yoktur.`,
+        tip: `Yeni oyunculara bu kartı vermek el eleme stresini azaltır; ancak gereksiz kartları ilk nesillerde Patent Satışı ile 1 M€'ya çevirip nakit açmak öğrenilebilir.`
+      },
+      {
+        id: 5,
+        category: `Kurallar`,
+        question: `Deneyimli oyuncular kurulumda şirket ve başlangıç kartlarını nasıl seçer?`,
+        cue: `10 proje kartı ve 2 şirket kartı seçimi`,
+        shortAnswer: `Her oyuncuya 2 şirket kartı ve 10 proje kartı dağıtılır; 1 şirket seçilir ve elde tutulan her proje kartı için 3 M€ ödenir.`,
+        detail: `Tüm oyuncular seçimlerini eş zamanlı yapar. Ardından oyuncu sırasıyla şirketler açılır, şirketin başlangıç M€, kaynak ve üretim değerleri alınır, seçilen kartların toplam bedeli (kart sayısı × 3 M€) ödenir. Seçilmeyen kartlar kapalı olarak ıskartaya gider.`,
+        tip: `Başlangıç paranızdan tüm 10 kartı almaya kalkarsanız 30 M€ harcarsınız ve şirketinizin parası kartları oynamaya yetmez. Genellikle 4–6 uyumlu kart tutmak idealdir.`
+      },
+      {
+        id: 6,
+        category: `Kurallar`,
+        question: `Oyuncu sahasında takip edilen 6 temel kaynak türü nelerdir?`,
+        cue: `Ekonomi, inşaat ve terraforming kaynakları`,
+        shortAnswer: `MegaKredi (M€), Çelik, Titanyum, Bitkiler, Enerji ve Isı olmak üzere 6 temel kaynak vardır.`,
+        detail: `Her kaynağın kendi stok kutusu ve kahverengi çerçeveli üretim göstergesi bulunur. M€ tüm ödemelerde geçerlidir; Çelik Bina kartlarında, Titanyum Uzay kartlarında indirim sağlar; Bitkiler yeşillik karosuna, Isı sıcaklığa, Enerji ise mavi kart aktivasyonlarına ve artan kısımda ısıya dönüşür.`,
+        tip: `Kaynaklar ile üretim değerlerini karıştırmayın: kahverengi kutu içindeki simge kalıcı üretim seviyesini, kutusuz simge ise tek seferlik kaynak küpünü ifade eder.`
+      },
+      {
+        id: 7,
+        category: `Kurallar`,
+        question: `Kaynak küplerinin renk ve değer karşılıkları nasıldır?`,
+        cue: `Bakır, Gümüş ve Altın küplerin kuralı`,
+        shortAnswer: `Bakır küp = 1, Gümüş küp = 5, Altın küp = 10 kaynak değerindedir ve bileşenler sınırsız kabul edilir.`,
+        detail: `Oyuncu sahasındaki ilgili kaynak kutusuna konulan küpler stok miktarınızı gösterir. Kutudaki tüm küpler biterse yerine uygun başka bir işaretleyici kullanılabilir; oyun kuralı gereği kaynak ve oyuncu markaları sınırsızdır. Üretim seviyesi de 10 ile sınırlı değildir (ör. 22 üretim için '10'a iki küp, '2'ye bir küp konur).`,
+        tip: `Küçük küpleri her tur başında büyük küplere (5 bakır yerine 1 gümüş) bozdurmak hem masa düzenini korur hem de rakiplerin stoklarınızı yanlış okumasını engeller.`
+      },
+      {
+        id: 8,
+        category: `Kurallar`,
+        question: `MegaKredi (M€) geliri nasıl hesaplanır ve üretimi en fazla kaça düşebilir?`,
+        cue: `Negatif üretime inebilen tek kaynak`,
+        shortAnswer: `M€ geliriniz DD + M€ üretiminize eşittir. M€ üretimi eksiye düşebilen tek üretimdir ve alt sınırı -5'tir.`,
+        detail: `Diğer 5 kaynağın üretimi asla 0'ın altına düşemez; ancak bazı güçlü şehir veya altyapı kartları maliyet olarak M€ üretiminizi düşürebilir (en fazla -5'e kadar). Örneğin DD 24 iken M€ üretiminiz -3 ise üretim aşamasında 21 M€ alırsınız.`,
+        tip: `DD'niz yüksekse M€ üretiminizi geçici olarak eksiye çekmekten çekinmeyin; net geliriniz hâlâ pozitif kalacaktır.`
+      },
+      {
+        id: 9,
+        category: `Kurallar`,
+        question: `Harcanmadan kalan Enerji küplerine Üretim Aşaması'nda ne olur?`,
+        cue: `Enerji ve Isı arasındaki zorunlu aktarım`,
+        shortAnswer: `Üretim Aşaması'nın en başında, harcanmadan kalmış tüm Enerji küpleri yeni üretim yapılmadan önce Isı kutusuna aktarılır.`,
+        detail: `Enerji biriktirilebilen bir kaynak değildir; tur içinde mavi kart hamleleriyle harcamadığınız tüm enerji küpleri otomatik olarak ısıya dönüşür. Bundan sonra mevcut enerji üretim seviyeniz kadar yeni enerji küpü alırsınız.`,
+        tip: `Enerji üretiminizi artırmak hem şehir kartlarının önkoşulunu karşılar hem de kullanılmadığında bedava ısı üretimi gibi çalışarak sıcaklığı yükseltmenize yardım eder.`
+      },
+      {
+        id: 10,
+        category: `Kurallar`,
+        question: `Bitki ve Isı kaynakları hangi oranda küresel parametrelere dönüştürülür?`,
+        cue: `8'li dönüşüm hamleleri`,
+        shortAnswer: `Hamle aşamasında 8 Bitki harcayarak 1 Yeşillik karosu (Oksijen +1, DD +1), 8 Isı harcayarak Sıcaklık +1 adım (+2°C, DD +1) elde edilir.`,
+        detail: `Bu dönüşümler birer aksiyondur ve kart gerektirmez. Yeşillik karosu yerleştirirken varsa alan bonuslarını ve komşu okyanusların 2 M€ bonusunu alırsınız. Sıcaklık maksimuma (+8°C) ulaştıktan sonra ısı küpü harcamanın DD faydası kalmaz; oksijen %14'e ulaştıktan sonra yeşillik hâlâ ZP için konulabilir.`,
+        tip: `Rakiplerin elinde bitki yok edici asteroit kartları olabileceğini unutmayın; 8 bitkiye ulaştığınız anda bekletmeden yeşilliğe çevirmek çoğu zaman en güvenli hamledir.`
+      },
+      {
+        id: 11,
+        category: `Kurallar`,
+        question: `Okyanus karolarının yerleştirme kuralları ve komşuluk bonusu nedir?`,
+        cue: `Mavi alanlar ve 2 M€ yerleştirme ödülü`,
+        shortAnswer: `Yalnızca mavi ayrılmış alanlara konur, oyunculara ait değildir ve DD'yi 1 artırır. Mevcut bir okyanusun yanına konan her karo sahibine 2 M€ kazandırır.`,
+        detail: `Bir okyanusun yanına ister şehir, ister yeşillik, ister özel karo, ister başka bir okyanus koyun; bitişik olduğunuz her okyanus başına anında 2 M€ alırsınız. İki okyanusa birden bitişik bir alana konan karo 4 M€ bonus verir. 9 okyanusun tamamı yerleştiğinde artık okyanus konamaz.`,
+        tip: `Okyanusları birbirine bitişik kümelemek sonraki yerleştirmelerde +4 veya +6 M€ nakit sıçraması yaratır; ancak rakiplerin de okyanus kenarlarına şehir kuracağını hesaplayın.`
+      },
+      {
+        id: 12,
+        category: `Kurallar`,
+        question: `Yeşillik karosu (Greenery) haritada nereye yerleştirilmek zorundadır?`,
+        cue: `Kendi karonuza bitişik olma zorunluluğu ve istisnası`,
+        shortAnswer: `Mümkünse size ait bir başka karoya bitişik yerleştirilmelidir. Bitişik boş alan yoksa veya haritada henüz karonuz yoksa uygun herhangi bir alana konulabilir.`,
+        detail: `Yeşillik karosunun üzerine renk küpünüz konur. Yerleştirildiğinde mümkünse oksijeni ve DD'nizi 1 artırır. Oyun sonunda her yeşillik 1 ZP verir ve bitişik olduğu her şehir karosunun sahibine (rakip olsa bile) 1 ZP kazandırır. Özel ayrılmış alanlara (Okyanus, Noctis, Phobos, Ganymede) konulamaz.`,
+        tip: `Kendi şehrinizin yanına diktiğiniz her yeşillik size toplam 2 ZP (1 yeşillik + 1 şehir komşuluğu) getirir. Rakip şehrin yanına yeşillik koymak zorunda kalmamak için şehir yerleşiminizi açık alanlara yapın.`
+      },
+      {
+        id: 13,
+        category: `Kurallar`,
+        question: `Şehir karosu yerleştirme kuralları ve özel şehir istisnaları nelerdir?`,
+        cue: `Şehirlerin birbirine komşu olamama kuralı`,
+        shortAnswer: `Şehir karoları başka bir şehir karosuna bitişik yerleştirilemez. Tek istisna, Noctis Şehri kartıyla kendi ayrılmış alanına konulan Noctis Şehri'dir.`,
+        detail: `Haritada 3 özel ayrılmış şehir alanı vardır: Noctis Şehri, Phobos Uzay Limanı ve Ganymede Kolonisi. Buralara yalnızca ilgili kartlar oynandığında şehir konulabilir; standart projeyle veya normal şehir kartıyla buralara karo konulamaz. Ancak oyun sonunda sadece Mars haritasında bitişik alanlarda yer yoksa Noctis alanına yeşillik konulabilir.`,
+        tip: `Şehir kurarken etrafındaki 6 altıgenin boş ve yeşilliğe elverişli olmasına dikkat edin. İki okyanusa bakan veya bitki bonuslu alanların ortasına kurulan şehir altın değerindedir.`
+      },
+      {
+        id: 14,
+        category: `Kurallar`,
+        question: `Solo ve 2 Kişilik oyun modlarının standart kurallardan farkları nelerdir?`,
+        cue: `Oyuncu sayısına göre değişen kurallar`,
+        shortAnswer: `Solo mod Şirketler Çağı ile 14 DD ve 0 ekstra üretimle başlar, 14. nesil sonunda biter ve Milat/Ödül içermez. 2 kişilik oyunda Ödüllerde 2. sıraya puan verilmez.`,
+        detail: `Solo kurulumda haritaya 2 tarafsız şehir ve her birinin yanına 1'er tarafsız yeşillik konulur (bunlar oksijen artırmaz). Solo oyuncunun hedefi 14. nesil sonunda tüm 3 küresel parametreyi tamamlamaktır. 2 oyunculu modda ise Ödül sıralamasında yalnızca 1. olan 5 ZP alır; 2. olan 0 ZP alır.`,
+        tip: `2 kişilik oyunda bir Ödülü fonladığınızda 1. olamazsanız hiçbir puan alamazsınız ve rakibinize net 5 ZP hediye etmiş olursunuz; bu yüzden emin olmadan ödül açmayın.`
+      },
+
+      // ================= 2. STANDART PROJELER (15-24) =================
+      {
+        id: 15,
+        category: `Standart Projeler`,
+        question: `Standart Projeler nedir ve bir nesilde kaç kez kullanılabilir?`,
+        cue: `Oyun sahasındaki 6 sabit proje seçeneği`,
+        shortAnswer: `Elinde uygun kart olmasa bile tüm oyuncuların her zaman kullanabildiği 6 sabit hamledir; aynı nesil içinde istenildiği kadar tekrarlanabilirler.`,
+        detail: `Ana oyun sahasının sol/alt kısmında basılı olan bu projeler (Patent Satışı, Enerji Santrali, Asteroit, Akifer, Yeşillik, Şehir) kart çekme şanssızlığını dengeler ve oyunun kilitlenmesini önler. Her kullanımı Hamle Aşaması'nda 1 aksiyon sayılır.`,
+        tip: `Standart projeler her zaman kartlardan daha pahalıdır; ancak oyunu bitirmek, bonus adımı kapmak veya milat şartını tamamlamak için kritik zamanlarda vazgeçilmezdir.`
+      },
+      {
+        id: 16,
+        category: `Standart Projeler`,
+        question: `Patent Satışı (Sell Patents) standart projesi nasıl çalışır?`,
+        cue: `Elindeki işe yaramaz kartları nakde çevirme`,
+        shortAnswer: `Bir aksiyon harcayarak elinizden istediğiniz sayıda proje kartını ıskartaya çıkarır ve çıkardığınız her kart için 1 M€ kazanırsınız.`,
+        detail: `Araştırma aşamasında 3 M€'ya aldığınız bir kartı daha sonra gereksiz görürseniz Patent Satışı ile en azından 1 M€ geri alabilirsiniz. Tek aksiyonda 1 kart da 5 kart da satabilirsiniz. Satılan kartlar kapalı şekilde proje ıskarta destesine gider.`,
+        tip: `Patent Satışı'nı sadece acil 1–2 M€ açığını kapatmak için değil, rakibinizin ne yapacağını görmek istediğinizde 1 aksiyonluk "bekleme hamlesi" olarak da kullanabilirsiniz.`
+      },
+      {
+        id: 17,
+        category: `Standart Projeler`,
+        question: `Enerji Santrali (Power Plant) standart projesinin maliyeti ve etkisi nedir?`,
+        cue: `Enerji üretimi satın alma`,
+        shortAnswer: `11 M€ ödeyerek Enerji üretiminizi 1 seviye artırırsınız.`,
+        detail: `Bazı güçlü şehir ve sanayi kartlarını oynamak için en az 1 veya 2 enerji üretimi düşürmeniz gerekir. Elinizde enerji kartı yoksa 11 M€'ya bu standart projeyi kullanarak kilitli kartlarınızı oynanabilir hale getirebilirsiniz. Standard Technology mavi kartı varsa 3 M€ indirimli uygulanır.`,
+        tip: `Oyun başında 11 M€ verip enerji santrali kurmak genellikle pahalıdır; bu projeyi yalnızca elinizde enerji tüketimi isteyen yüksek verimli bir şehir/mavi kartı hemen açacaksanız kullanın.`
+      },
+      {
+        id: 18,
+        category: `Standart Projeler`,
+        question: `Asteroit (Asteroid) standart projesinin maliyeti ve getirisi nedir?`,
+        cue: `Doğrudan sıcaklık artışı`,
+        shortAnswer: `14 M€ ödeyerek Sıcaklık parametresini 1 adım (+2°C) artırır ve Dünyalaştırma Derecenizi 1 yükseltirsiniz.`,
+        detail: `Sıcaklık arttığında hem +1 ZP hem +1 M€ gelir artışı kazanırsınız. Ayrıca sıcaklığı -24°C, -20°C veya 0°C bonus adımlarına siz çıkarırsanız o adımdaki ekstra ısı üretimi veya ücretsiz okyanus ödülünü de kaparsınız.`,
+        tip: `Sıcaklık -2°C iken 14 M€ ile Asteroit atıp 0°C'ye çıkmak size hem sıcaklık DD'si (+1) hem de bedava okyanus DD'si (+1) ve okyanus yerleştirme bonusu kazandırır — muazzam bir hamledir.`
+      },
+      {
+        id: 19,
+        category: `Standart Projeler`,
+        question: `Akifer (Aquifer) standart projesinin maliyeti ve getirisi nedir?`,
+        cue: `Doğrudan okyanus karosu yerleştirme`,
+        shortAnswer: `18 M€ ödeyerek haritaya 1 Okyanus karosu yerleştirir, DD'nizi 1 artırır ve o alandaki yerleştirme bonuslarını alırsınız.`,
+        detail: `Okyanus yerleştirmenin bedeli 18 M€'dur. Eğer okyanusu başka 1–2 okyanusa bitişik ve 2 bitki veya kart çekme bonuslu bir alana koyarsanız efektif maliyeti 12–14 M€'ya kadar düşer. 9 okyanus tükendiğinde bu proje kullanılamaz.`,
+        tip: `Erken oyunda elinizde kart yoksa bile 18 M€'ya iki bitki veya kart bonuslu okyanus alanını kapmak, hem +1 gelir hem de güçlü bir harita bonusu sağlar.`
+      },
+      {
+        id: 20,
+        category: `Standart Projeler`,
+        question: `Yeşillik (Greenery) standart projesinin maliyeti ve faydaları nelerdir?`,
+        cue: `23 M€ ile orman dikme`,
+        shortAnswer: `23 M€ ödeyerek 1 Yeşillik karosu yerleştirirsiniz; Oksijen +1, DD +1 artar, karo oyun sonunda 1 ZP ve bitişik şehir başına +1 ZP getirir.`,
+        detail: `Kendi karonuza bitişik bir alana (mümkünse) konulur. Yerleştirme sırasında okyanus komşuluğu (2 M€) ve alan bonusu (bitki/çelik/titanyum/kart) kazanılır. Oksijen %8 bonus adımına denk gelirse ek olarak sıcaklık +1 ve DD +1 kazandırır.`,
+        tip: `23 M€ erken oyunda çok pahalıdır; ancak oyun sonu yaklaşırken kendi şehrinizin yanına koyacağınız bir standart yeşillik 3 ZP (DD + yeşillik + şehir komşuluğu) getirebilir.`
+      },
+      {
+        id: 21,
+        category: `Standart Projeler`,
+        question: `Şehir (City) standart projesinin maliyeti ve faydaları nelerdir?`,
+        cue: `25 M€ ile şehir kurma`,
+        shortAnswer: `25 M€ ödeyerek haritaya 1 Şehir karosu yerleştirir (başka şehre bitişik olmadan) ve M€ üretiminizi 1 seviye artırırsınız.`,
+        detail: `Diğer standart projelerden farklı olarak Şehir doğrudan DD artırmaz; bunun yerine M€ üretimini 1 artırır ve oyun sonunda çevresindeki tüm yeşilliklerden 1'er ZP alır. Konulduğu alanın kaynak/okyanus bonusları hemen toplanır.`,
+        tip: `Erken oyunda 25 M€ verip standart şehir kurmak acemi hatasıdır; ancak son 1–2 nesilde etrafında 3–5 yeşillik bulunan bir boşluğa standart şehir kurmak maçı kazandırabilir.`
+      },
+      {
+        id: 22,
+        category: `Standart Projeler`,
+        question: `Patent Satışı dışında hangi standart projeler erken ve geç oyunda öne çıkar?`,
+        cue: `Aşamaya göre standart proje seçimi`,
+        shortAnswer: `Erken oyunda harita/iz bonusu için Akifer (18 M€) veya Asteroit (14 M€); geç oyunda ise yoğun yeşillik alanlarına Şehir (25 M€) öne çıkar.`,
+        detail: `Ekşi Şeyler strateji rehberine göre standart projeler proje kartlarından pahalıdır, ancak oyun boyunca her zaman erişilebilir olmaları büyük avantajdır. Erken oyunda eliniz tıkandığında harita bonusları ve DD artışı için Akifer/Asteroit, geç oyunda ise puan patlaması için Şehir/Yeşillik tercih edilir.`,
+        tip: `Elinizde hiç oynanabilir kart kalmadığında paranızı biriktirip beklemektense bir sonraki üretimden önce DD ve iz bonusu getiren standart projeyi değerlendirin.`
+      },
+      {
+        id: 23,
+        category: `Standart Projeler`,
+        question: `Standart Projeler ile Belediye Başkanı ve Bahçıvan milatları nasıl kazanılabilir?`,
+        cue: `Milat yarışında son hamle`,
+        shortAnswer: `Elinizde hiç şehir veya yeşillik kartı olmasa bile, son 1 karoyu 25 M€ (Şehir) veya 23 M€ (Yeşillik) standart projesiyle koyarak 8 M€'ya miladı kapabilirsiniz.`,
+        detail: `Özellikle Belediye Başkanı (3 şehir) veya Bahçıvan (3 yeşillik) yarışında rakiplerle 2–2 berabereyken elinizde kart yoksa standart proje yarışta öne geçmenin tek garantili yoludur.`,
+        tip: `Toplam 23+8=31 M€ veya 25+8=33 M€ nakit gerektirdiği için bu komboyu tek turda 2 aksiyonla yapmayı planlayın ki rakip son milat slotunu sizden önce kapatmasın.`
+      },
+      {
+        id: 24,
+        category: `Standart Projeler`,
+        question: `Tharsis Cumhuriyeti şirketi standart Şehir projesini nasıl daha verimli kılar?`,
+        cue: `Şirket özelliği + Standart Şehir sinerjisi`,
+        shortAnswer: `Tharsis Cumhuriyeti her şehir kurduğunda +1 M€ üretimi ve 3 M€ nakit iadesi aldığı için standart Şehir net 22 M€'ya mal olur ve toplam +2 M€ üretimi verir.`,
+        detail: `Kural kitapçığındaki örnekte Betül, Tharsis Cumhuriyeti ile 25 M€'ya standart Şehir oynadığında standart projeden +1 M€ üretimi, şirketinden +1 M€ üretimi ve 3 M€ iade kazanır. Okyanus kenarına kurarsa +2 M€ daha geri alır.`,
+        tip: `Tharsis Cumhuriyeti oynarken rakiplerin şehir kurmasını da beklemeyin; 22 M€ net maliyet ve +2 M€ üretimiyle orta oyunda Belediye Başkanı miladını çok ucuza kapatabilirsiniz.`
+      },
+
+      // ================= 3. KÜRESEL PARAMETRELER (25-35) =================
+      {
+        id: 25,
+        category: `Küresel Parametreler`,
+        question: `Oyunun bitişini belirleyen 3 küresel parametre ve hedef değerleri nelerdir?`,
+        cue: `Dünyalaştırmanın üç temel ayağı`,
+        shortAnswer: `Oksijen %14'e, Sıcaklık +8°C'ye ve yerleştirilen Okyanus sayısı 9 karoya ulaştığında Mars dünyalaştırılmış sayılır.`,
+        detail: `Oksijen %0'dan başlar ve %14'te (Dünya'nın 3000 m yüksekliğindeki nefes alınabilir atmosferi) tamamlanır. Sıcaklık -30°C'den başlar ve +8°C'de (ekvatorda sıvı suyun kalabileceği düzey) biter. Okyanuslar 0'dan başlar ve 9 karoyla (%9 yüzey kaplaması) tamamlanır.`,
+        tip: `Üç parametreden ikisi dolduğunda son parametreye kalan adımları sayın; bu size oyunun kaç nesil daha süreceğini kesin olarak hesaplama imkânı verir.`
+      },
+      {
+        id: 26,
+        category: `Küresel Parametreler`,
+        question: `Üç küresel parametrenin tamamında toplam kaç adım (DD puanı) bulunur?`,
+        cue: `Sınırlı pasta kuralı`,
+        shortAnswer: `Oksijen 14, Sıcaklık 19 ve Okyanus 9 olmak üzere toplam 42 sabit terraforming adımı vardır (rekabetçi rehberlerde ~43 puanlık sınırlı havuz olarak vurgulanır).`,
+        detail: `Bu adımların her biri yalnızca bir kez artırılabilir ve sadece artıran oyuncuya DD puanı verir. Yani oyundaki toplam dünyalaştırma pastası sabittir; sizin aldığınız her DD puanı doğrudan rakiplerinizin alamayacağı bir puandır.`,
+        tip: `4 oyunculu bir masada ortalama kişi başı ~10,5 DD düşer. Eğer 15+ DD artışı toplayabilirseniz rakiplerinizin taban skor ve gelirinin çok üzerine çıkarsınız.`
+      },
+      {
+        id: 27,
+        category: `Küresel Parametreler`,
+        question: `Sıcaklık göstergesi nasıl ilerler ve kaç adımdan oluşur?`,
+        cue: `-30°C'den +8°C'ye sıcaklık izi`,
+        shortAnswer: `Sıcaklık -30°C'den başlar ve her adımda 2°C artarak toplam 19 adımda +8°C'ye ulaşır.`,
+        detail: `Sıcaklık artışı Mars ekvatorundaki ortalama sıcaklığı temsil eder. Isı küpü dönüşümü (8 ısı), Asteroit standart projesi (14 M€), proje kartları ve %8 oksijen bonusu sıcaklığı artırabilir. Her artış DD'nizi 1 yükseltir.`,
+        tip: `Sıcaklık genellikle oksijenden daha hızlı kapanır çünkü 8 ısı küpü sadece sıcaklık için kullanılır ve birçok kırmızı olay kartı sıcaklığı birden 2–3 adım sıçratır.`
+      },
+      {
+        id: 28,
+        category: `Küresel Parametreler`,
+        question: `Sıcaklık izindeki -24°C ve -20°C bonus adımları ne kazandırır?`,
+        cue: `Donmuş karbondioksitin çözülme etkisi`,
+        shortAnswer: `Sıcaklığı -24°C veya -20°C noktasına çıkaran oyuncu, standart +1 DD'ye ek olarak hemen +1 Isı üretimi kazanır.`,
+        detail: `Kurallarda bu mekanik "sıcaklık arttıkça donmuş karbondioksitin çözünerek ekstra sera etkisi yaratması" şeklinde açıklanır. Eğer tek bir kartla sıcaklığı -26°C'den -20°C'ye (3 adım) çıkarırsanız hem -24°C hem -20°C bonusunu alarak +2 Isı üretimi kazanırsınız.`,
+        tip: `Sıcaklık -26°C veya -22°C iken rakiplerinize bu bedava ısı üretimi bonuslarını bırakmamak için 1 aksiyonla sıcaklığı tamamlamaya özen gösterin.`
+      },
+      {
+        id: 29,
+        category: `Küresel Parametreler`,
+        question: `Sıcaklık izindeki 0°C bonus adımı ne kazandırır?`,
+        cue: `Topraktaki buzun erimesiyle gelen çifte DD`,
+        shortAnswer: `Sıcaklığı 0°C seviyesine getiren oyuncu ücretsiz 1 Okyanus karosu yerleştirir; bu okyanus da ekstra +1 DD ve alan bonusu kazandırır.`,
+        detail: `0°C eşiği topraktaki donmuş suyun eriyerek yüzey sularına katılmasını temsil eder. Oyuncu 0°C'ye ulaştığında (eğer 9 okyanus henüz bitmemişse) toplamda 2 DD ilerlemiş olur (1 sıcaklıktan + 1 okyanustan). 9 okyanus zaten sahadaysa ekstra etki olmaz.`,
+        tip: `Sıcaklık -2°C veya -4°C iken çoklu sıcaklık artıran bir kart veya ısı+asteroit kombosu hazırlayarak 0°C okyanusunu kapmak oyunun en kârlı hamlelerinden biridir.`
+      },
+      {
+        id: 30,
+        category: `Küresel Parametreler`,
+        question: `Oksijen izindeki %8 bonus adımı ne kazandırır?`,
+        cue: `Atmosfer yoğunlaşmasının sera etkisi`,
+        shortAnswer: `Oksijen seviyesini %8'e çıkaran oyuncu hemen Sıcaklığı 1 adım (+2°C) artırır ve toplamda 2 DD kazanır.`,
+        detail: `Oksijen izindeki tek bonus adımı %8'dedir. Sıcaklık henüz +8°C hedefine ulaşmamışsa oyuncu ekstra 1 sıcaklık artışı ve 1 DD kazanır. Dahası, bu sıcaklık artışı 0°C veya -20°C gibi bir sıcaklık bonusuna denk gelirse zincirleme o bonus da alınır.`,
+        tip: `Oksijen %7'deyken elinizde 8 bitki veya yeşillik kartı varsa sıra size geldiğinde ilk iş %8'e basıp bu çifte DD fırsatını rakibe kaptırmayın.`
+      },
+      {
+        id: 31,
+        category: `Küresel Parametreler`,
+        question: `9 Okyanus karosu neden oyundaki tam hedeftir?`,
+        cue: `Mars yüzeyinin %9'u ve hidrolojik döngü`,
+        shortAnswer: `Oyun sahasındaki her karo Mars yüzeyinin yaklaşık %1'ini temsil eder; 9 okyanus karosu yağmur ve nehirleri sağlayacak hidrolojik döngüyü başlatır.`,
+        detail: `Okyanuslar sadece estetik veya skor değildir; sıcaklıktaki ani sıçramaları dengeler ve harita etrafında 2 M€'luk yerleştirme bonusları yaratarak oyuncuları kıyı şeridine doğru çeker.`,
+        tip: `Okyanuslar bittikten sonra kıyıya komşu her karo hâlâ 2 M€ kazandırmaya devam eder; bu yüzden okyanuslar tükenmeden kıyı bonusu alanlarını kontrol edin.`
+      },
+      {
+        id: 32,
+        category: `Küresel Parametreler`,
+        question: `Bir küresel parametre maksimum hedefine ulaştığında o parametreyi artıran kartlar oynanabilir mi?`,
+        cue: `Tamamlanmış parametrelerin kart kurallarına etkisi`,
+        shortAnswer: `Evet oynanabilir; ancak tamamlanmış parametreyi artırma etkisi yok sayılır ve o etkiden dolayı DD kazanılmaz.`,
+        detail: `Örneğin sıcaklık +8°C'ye ulaşmış olsa bile elinizdeki Asteroit kartını rakiplerin bitkilerini yakmak, kart üzerindeki ZP'yi almak veya titanyum harcamak için oynayabilirsiniz. Sadece sıcaklık artışı ve DD artışı gerçekleşmez. (Tersine, şartı "en fazla %8 oksijen" olan bir kart %9'da oynanamaz.)`,
+        tip: `Oksijen %14'e ulaştıktan sonra bile elinizde biriken bitkileri yeşillik karosuna çevirmeye devam edin; DD vermese de her karo hâlâ 1 ZP (ve şehir yanında 2 ZP) değerindedir.`
+      },
+      {
+        id: 33,
+        category: `Küresel Parametreler`,
+        question: `Dünyalaştırma Derecesi (DD) neden oyundaki en güçlü çifte kaynaktır?`,
+        cue: `Puan ve gelirin aynı göstergede birleşmesi`,
+        shortAnswer: `Kazandığınız her 1 DD hem oyun sonu skorunuza kalıcı +1 ZP ekler hem de kalan her Üretim Aşaması'nda size +1 M€ gelir getirir.`,
+        detail: `Normalde bir kart ya ZP verir ya da M€ üretimi verir. DD artışı ise ikisini aynı anda sağlar. Örneğin 2. nesilde 1 DD kazanırsanız ve oyun 10 nesil sürerse, o 1 DD size 8 kez +1 M€ gelir (8 M€) ve oyun sonunda 1 ZP kazandırır.`,
+        tip: `Oyunun başında +1 M€ üretimi ile +1 DD arasında kaldıysanız, aynı maliyetteyse neredeyse her zaman DD artışını seçin çünkü M€ gelirinin yanında kalıcı 1 ZP taşır.`
+      },
+      {
+        id: 34,
+        category: `Küresel Parametreler`,
+        question: `Harita üzerindeki yerleştirme bonusları (Bitki, Çelik, Titanyum, Kart) ne zaman alınır?`,
+        cue: `Tharsis haritasının coğrafi bölgeleri`,
+        shortAnswer: `Üzerinde bonus simgesi bulunan bir alana herhangi bir karo (okyanus, yeşillik, şehir veya özel karo) yerleştirdiğiniz anda gösterilen kaynak/kartları alırsınız.`,
+        detail: `Ekvator hattında (daha ılıman olduğu için) bitki bonusları, dağlık alanlarda çelik ve titanyum bonusları, Viking gibi tarihi iniş noktalarında ise bedava kart çekme bonusları yer alır. Kart çekme bonusu elinize bedava kart verir (3 M€ ödemezsiniz).`,
+        tip: `2 bitki bonuslu bir okyanus kenarına yeşillik koymak hem 2 M€ kazandırır hem de bir sonraki yeşilliğiniz için bitki sayacınızın %25'ini tek hamlede doldurur.`
+      },
+      {
+        id: 35,
+        category: `Küresel Parametreler`,
+        question: `Stratejik olarak neden turun başında terraforming yapmaya öncelik verilmelidir?`,
+        cue: `Erken hamle ve DD rekabeti`,
+        shortAnswer: `Turun başında terraforming yapmak bonus adımları rakiplerden önce kapmanızı, puan pastasını kendinize çekmenizi ve oyunu hızlandırmanızı sağlar.`,
+        detail: `Ekşi Şeyler strateji rehberinin 1. maddesine göre: rakiplerinizin büyük bilim veya puan motorları çalışmaya başlamadan DD puanlarını toplamak hem onların uzun vadeli motorlarını boşa çıkarır hem de sizin gelirinizi artırır.`,
+        tip: `Eğer rakipleriniz yavaş kurulan bir bilim/hayvan motoru kuruyorsa, elinizdeki ısı, bitki ve olay kartlarıyla küresel parametreleri agresifçe iterek oyunu 8–9. nesilde bitirin.`
+      },
+
+      // ================= 4. MİLATLAR VE ÖDÜLLER (36-47) =================
+      {
+        id: 36,
+        category: `Milatlar ve Ödüller`,
+        question: `Bir oyunda toplam kaç Milat (Milestone) sahiplenilebilir ve maliyeti nedir?`,
+        cue: `5 Milat arasından 3 kişilik yarış`,
+        shortAnswer: `Haritada 5 farklı Milat vardır ancak bir oyunda en fazla 3 tanesi sahiplenilebilir. Her biri 8 M€ maliyetindedir ve sahibine 5 ZP verir.`,
+        detail: `Bir Milat yalnızca bir oyuncu tarafından alınabilir. İsterlerini sağladığınız anda bir hamle harcayıp 8 M€ ödeyerek renk küpünüzü üstüne koyarsınız. 3 farklı Milat talep edildikten sonra kalan 2 Milat oyun boyunca kilitlenir ve artık kimse alamaz.`,
+        tip: `8 M€ karşılığında 5 ZP (ZP başına 1,6 M€) oyundaki en ucuz puandır. Rakiplerinizin şartları yakalamasını beklemeden 3. slot kapanmadan önce hamlenizi yapın.`
+      },
+      {
+        id: 37,
+        category: `Milatlar ve Ödüller`,
+        question: `Dünyalaştırıcı (Terraformer) Miladı'nın şartı nedir?`,
+        cue: `1. Milat koşulu`,
+        shortAnswer: `Talep etme anında en az 35 Dünyalaştırma Derecesine (DD / TR) sahip olmanız gerekir.`,
+        detail: `20 DD'den başladığınız düşünüldüğünde 15 adım ilerlediğinizde bu milada ulaşırsınız. Özellikle ısı, okyanus ve hızlı olay kartlarıyla oynayan BM veya Helion gibi şirketler bu milada erkenden ulaşır.`,
+        tip: `33–34 DD'deyken elinizde 8 ısı veya kolay bir DD artışı varsa önce 1. aksiyonla 35 DD'ye çıkıp hemen 2. aksiyonla 8 M€ ödeyerek miladı kilitleyin.`
+      },
+      {
+        id: 38,
+        category: `Milatlar ve Ödüller`,
+        question: `Belediye Başkanı (Mayor) Miladı'nın şartı nedir?`,
+        cue: `2. Milat koşulu`,
+        shortAnswer: `Oyun sahasında size ait en az 3 Şehir karosu bulunması gerekir.`,
+        detail: `Harita üzerindeki şehirler (Noctis, Phobos ve Ganymede dahil) kendi renginizde en az 3 adet olduğunda bu miladı talep edebilirsiniz. Tharsis Cumhuriyeti oyuna bedava 1 şehirle başladığı için bu miladın doğal favorisidir.`,
+        tip: `Tharsis Cumhuriyeti'ne karşı oynuyorsanız onun 3. şehri koyup Mayor'u almasını engellemek zor olabilir; bu yüzden başka bir milada (ör. Bahçıvan veya İnşaatçı) yönelmeniz daha akıllıca olur.`
+      },
+      {
+        id: 39,
+        category: `Milatlar ve Ödüller`,
+        question: `Bahçıvan (Gardener) Miladı'nın şartı nedir?`,
+        cue: `3. Milat koşulu`,
+        shortAnswer: `Oyun sahasında size ait en az 3 Yeşillik karosu bulunması gerekir.`,
+        detail: `8 bitki dönüşümüyle, kartlarla veya 23 M€ standart yeşillik projesiyle sahaya koyduğunuz kendi renginizdeki yeşillik karoları 3'e ulaştığında 8 M€ ile talep edilebilir. Ecoline şirketi (7 bitki ile yeşillik) bu milada çok hızlı ulaşır.`,
+        tip: `2 yeşilliğiniz varken 7–8 bitki biriktirdiğinizde rakibin asteroitle bitkilerinizi silme riskine karşı mümkün olan ilk turda 3. yeşilliği koyup Bahçıvan'ı alın.`
+      },
+      {
+        id: 40,
+        category: `Milatlar ve Ödüller`,
+        question: `İnşaatçı (Builder) Miladı'nın şartı nedir?`,
+        cue: `4. Milat koşulu`,
+        shortAnswer: `Oynadığınız (önünüzde açık duran) proje kartlarında toplam en az 8 Bina (Building) etiketi bulunması gerekir.`,
+        detail: `Dikkat: Kırmızı olay kartları kapalı durduğu için etiketleri sayılmaz (zaten olay kartlarında bina etiketi olmaz). Şirket kartınızdaki Bina etiketi varsa (ör. Mining Guild veya Thorgate değil, Interplanetary vb. — şirket etiketleri dahildir) sayılır. Çelikle kolayca ödenen ucuz bina kartları bu miladı hızlandırır.`,
+        tip: `Elinizdeki ucuz 1–4 M€'luk Bina kartlarını çelikle eriterek 8 etikete beklenmedik bir hızla ulaşabilirsiniz; rakipler genelde masadaki yeşil kart yığınını saymayı unutur!`
+      },
+      {
+        id: 41,
+        category: `Milatlar ve Ödüller`,
+        question: `Planlayıcı (Planner) Miladı'nın şartı nedir?`,
+        cue: `5. Milat koşulu`,
+        shortAnswer: `Talep etme anında elinizde (oynanmamış olarak) en az 16 proje kartı bulunması gerekir.`,
+        detail: `Araştırma aşamasında ve kart çekme efektleriyle elinizdeki kart sayısını 16'ya çıkardığınız anda 8 M€ ödeyerek bu miladı talep edebilirsiniz. Talep ettikten hemen sonra elinizdeki kartları oynayabilir veya Patent Satışı ile satabilirsiniz; milat sizde kalır.`,
+        tip: `Kart çekme motoru (Olympus Conference, Mars University, Business Network vb.) kurduysanız gereksiz kartları bile satmadan elinizde biriktirip 16 karta ulaşınca Planlayıcı'yı kapın ve ardından işe yaramayanları satın.`
+      },
+      {
+        id: 42,
+        category: `Milatlar ve Ödüller`,
+        question: `Ödül (Award) fonlamanın maliyeti sırasıyla nasıl artar ve kaç Ödül fonlanabilir?`,
+        cue: `8 M€, 14 M€, 20 M€ basamakları`,
+        shortAnswer: `Oyun boyunca en fazla 3 Ödül fonlanabilir. İlk ödül 8 M€, ikincisi 14 M€, üçüncü ve son ödül 20 M€ maliyetindedir.`,
+        detail: `Milatlardan farklı olarak Ödüller artan maliyetlidir ve fonlandığı anda puan vermez. Fonlayan oyuncu ödülün üstüne renk küpünü sadece o slotun açıldığını göstermek için koyar; kazanan oyun sonunda belirlenir.`,
+        tip: `8 M€'luk ilk ödül slotu muazzam derecede ucuzdur (kazanırsanız 5 ZP için sadece 8 M€). Ancak 20 M€'luk 3. ödül, yalnızca 1.liğiniz kesinleştiğinde ve rakibe fark atacaksa kârlıdır.`
+      },
+      {
+        id: 43,
+        category: `Milatlar ve Ödüller`,
+        question: `Bir Ödülü fonlamak için önkoşul var mıdır ve kazananlar kaç puan alır?`,
+        cue: `Ödül değerlendirme mantığı`,
+        shortAnswer: `Fonlamak için hiçbir önkoşul yoktur; yalnızca ücreti ödenir. Oyun sonunda 1. olan 5 ZP, 2. olan 2 ZP alır (2 kişilik oyunda 2.ye puan yok).`,
+        detail: `Önemli nokta şudur: Ödülü fonlayan oyuncu o kategoride birinci olmak zorunda değildir! Oyun sonu geldiğinde herhangi bir başka oyuncu da o ödülde 1. olup 5 ZP'yi alabilir. Bu nedenle erken fonlamak risk taşır.`,
+        tip: `Bankacı veya Emlakçı gibi bir ödülü açmadan önce rakiplerin üretimlerini ve elindeki şehir/yeşillik potansiyelini mutlaka kontrol edin.`
+      },
+      {
+        id: 44,
+        category: `Milatlar ve Ödüller`,
+        question: `Ödül puanlamasında beraberlik (eşitlik) durumunda puanlar nasıl dağıtılır?`,
+        cue: `Dostça eşitlik ve 2. sıra kuralı`,
+        shortAnswer: `1. sırayı birden fazla oyuncu paylaşırsa hepsi 5 ZP alır ama 2. sıra puanı (2 ZP) hiç kimseye verilmez. 2. sıra paylaşılırsa eşit olanlar 2'şer ZP alır.`,
+        detail: `Örneğin 3 kişilik oyunda A ve B oyuncularının ikisi de 10 karoyla Emlakçı'da 1. olursa hem A hem B 5 ZP alır; 8 karolu C oyuncusu ise 0 ZP alır. Eğer A tek başına 1. olur, B ve C 8 karoda eşitlenirse A 5 ZP, B ve C 2'şer ZP alır.`,
+        tip: `Rakibinizle 1.lik için başa baş gidiyorsanız ve aradaki farkı açamıyorsanız en azından eşitliği koruyarak ikinizin de 5 ZP almasını sağlayabilirsiniz.`
+      },
+      {
+        id: 45,
+        category: `Milatlar ve Ödüller`,
+        question: `Oyundaki 5 Ödül kategorisi ve ölçütleri nelerdir?`,
+        cue: `Emlakçı, Bankacı, Bilim İnsanı, Isı Uzmanı, Madenci`,
+        shortAnswer: `Emlakçı (en çok karo), Bankacı (en yüksek M€ üretimi), Bilim İnsanı (en çok Bilim etiketi), Isı Uzmanı (en çok Isı küpü), Madenci (en çok Çelik+Titanyum küpü).`,
+        detail: `Emlakçı haritadaki tüm karolarınızı (yeşillik + şehir + özel karolar) sayar. Bankacı sadece M€ üretimini sayar (DD dahil değildir!). Bilim İnsanı açık kartlardaki ve şirketteki Bilim etiketlerini sayar. Isı Uzmanı ve Madenci ise oyun sonu (Son Yeşillik sonrası) elde kalan kaynak küplerini sayar.`,
+        tip: `Isı Uzmanı ve Madenci ödülleri son turda kaynak harcamayıp elinde küp tutan oyuncular tarafından kolayca çalınabilir; son nesilde 8 ısı harcamak yerine Isı Uzmanı için tutmak bazen +5 ZP getirir!`
+      },
+      {
+        id: 46,
+        category: `Milatlar ve Ödüller`,
+        question: `Ekonomi kurulduktan sonra Milatlara neden öncelik verilmelidir?`,
+        cue: `İndirimli zafer puanı stratejisi`,
+        shortAnswer: `Milatlar, kart veya standart projelere kıyasla ZP başına çok daha düşük maliyetle (8 M€'ya 5 ZP) garantili puan sunar.`,
+        detail: `Ekşi Şeyler rehberine göre milatlar acemi oyuncuların sıkça gözden kaçırdığı en verimli puan kaynağıdır. Bir şehir+yeşillik kurmaktan çok daha ucuza net 5 ZP verir ve rakibin bu 5 ZP'yi almasını da kalıcı olarak engeller (toplamda 10 ZP'lik salınım).`,
+        tip: `Başlangıç kartlarınıza bakarak hangi 1–2 milada (ör. Builder veya Planner) doğal olarak yaklaştığınızı 1. nesilden belirleyin ve planınızı ona göre yapın.`
+      },
+      {
+        id: 47,
+        category: `Milatlar ve Ödüller`,
+        question: `Ödül fonlamak için en doğru zamanlama nedir?`,
+        cue: `Erken 8 M€ ucuzluğu vs Geç geçilme riski`,
+        shortAnswer: `Kategoride belirgin fark oluşturduğunuz orta-geç oyunda, tercihen diğer oyuncuların o kategoriyi yakalayamayacağı kesinleştiğinde fonlayın.`,
+        detail: `İlk ödül 8 M€ olduğu için çok caziptir ancak 2. nesilde Bankacı'yı açarsanız tüm masa M€ üretimine yüklenir ve liderliğinizi kaybedebilirsiniz. Öte yandan, örneğin 6 Bilim etiketiniz varken rakiplerde 1–2 etiket varsa Bilim İnsanı'nı erkenden 8 M€'ya açmak çok güvenlidir.`,
+        tip: `Ödül fonlamayı aynı zamanda nakit baskısı yaratmak için kullanın: rakiplerinizin son 14 veya 20 M€'luk ödülü açmadan önce sizin 8 M€'luk güvenli ödülü kapmanız bütçe verimliliği sağlar.`
+      },
+
+      // ================= 5. KART TÜRLERİ VE SİMGELER (48-60) =================
+      {
+        id: 48,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Terraforming Mars'taki 3 proje kartı türü hangileridir?`,
+        cue: `Renk kodlarına göre kart sınıflandırması`,
+        shortAnswer: `Aktif Kartlar (Mavi çerçeveli), Otomatik Kartlar (Yeşil çerçeveli) ve Olay Kartları (Kırmızı çerçeveli) olmak üzere 3 kart türü vardır.`,
+        detail: `Kart rengi, o kart oynandıktan sonra masada nasıl yerleştirileceğini ve oyun boyunca ne tür bir etki sunacağını belirler. Tüm kartların sol üstünde M€ bedeli, altında varsa önkoşulu, sağ üstünde ise etiketleri yer alır.`,
+        tip: `Kartları masada renklerine göre ayrı gruplamak hem kendi etiket sayınızı hem de kullandığınız mavi aksiyonları takip etmenizi çok kolaylaştırır.`
+      },
+      {
+        id: 49,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Mavi (Aktif) kartlar nasıl çalışır ve masada nasıl yerleştirilir?`,
+        cue: `Sürekli etkiler ve nesil başına 1 aksiyon`,
+        shortAnswer: `Üst paneli görünecek şekilde önünüze açık dizilir. Sürekli çalışan pasif etkileri veya nesilde 1 kez kullanılabilen aksiyonları vardır.`,
+        detail: `Mavi karttaki bir aksiyonu (kırmızı ok simgeli) kullandığınızda, o nesilde tekrar kullanılmadığını göstermek için kartın üstüne kendi renginizden bir oyuncu küpü koyarsınız. Üretim aşamasının sonunda bu küpler geri alınır. Pasif etkiler (indirimler vb.) ise her zaman aktiftir.`,
+        tip: `Mavi bir kartı oynamadan önce aktivasyon maliyetini (ör. enerji veya M€) her tur ödeyebileceğinizden emin olun; hiç çalıştıramayacağınız bir motor kartı ölü yatırımdır.`
+      },
+      {
+        id: 50,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Yeşil (Otomatik) kartların oynandıktan sonraki işlevi nedir?`,
+        cue: `Üst üste dizilen etiket yığınları`,
+        shortAnswer: `Anlık etkileri ve üretimleri uygulandıktan sonra yalnızca üst etiket satırı görünecek şekilde üst üste yığılır; etiketleri oyun boyunca geçerlidir.`,
+        detail: `Yeşil kartların tekrarlanan bir aksiyonu yoktur. Ancak sağ üstteki etiketleri (Bina, Bilim, Bitki, Jüpiter vb.) oyun boyunca aktif kalır. Bu etiketler İnşaatçı miladını, Bilim İnsanı ödülünü ve diğer kartların etiket şartlarını/çarpanlarını besler.`,
+        tip: `Yeşil kartların sadece üst şeridini görünür bırakarak basamaklı dizin; böylece hem masa alanı kazanırsınız hem de rakipler etiket sayınızı şeffafça görebilir.`
+      },
+      {
+        id: 51,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Kırmızı (Olay) kartları diğer kartlardan ayıran kritik kural nedir?`,
+        cue: `Kapalı ıskarta yığını ve etiket kuralı`,
+        shortAnswer: `Tek seferlik etki uygular ve oynandıktan sonra kişisel yığınınıza yüzü kapalı konur. Etiketleri yalnızca oynanma anında geçerlidir, oyun boyunca sayılmaz.`,
+        detail: `Olay kartları (örneğin dev asteroitler) üzerinde Olay etiketi ve bazen Uzay etiketi taşır. Oynandığı anda uzay indirimlerinden yararlanabilir veya "bir olay kartı oynadığınızda" diyen mavi kartları tetikleyebilirsiniz; ancak yüzü kapalı konulduğu için etiketleri Bilim/Jüpiter/İnşaatçı sayımına dahil edilmez. ZP değerleri ise oyun sonunda sayılır.`,
+        tip: `Oyun sonunda kapalı duran olay kartlarınızdaki ZP'leri (hatta varsa negatif ZP'leri!) saymayı kesinlikle unutmayın.`
+      },
+      {
+        id: 52,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Çelik (Steel) kaynağı hangi kartlarda ve nasıl kullanılır?`,
+        cue: `Bina etiketi ve 2 M€ değeri`,
+        shortAnswer: `Çelik yalnızca Bina (Building) etiketli kartların bedelini öderken küp başına 2 M€ değerinde kullanılabilir; fazla ödemede para üstü verilmez.`,
+        detail: `Örneğin 7 M€'luk bir Bina kartını 3 Çelik (6 M€) + 1 M€ ile ödeyebilirsiniz. Eğer 4 Çelik (8 M€) harcarsanız 1 M€'luk fark yanar ve iade edilmez. Standart projelerde veya milat/ödül ödemelerinde çelik kullanılamaz.`,
+        tip: `Bazı şirketler (ör. Interplanetary Cinematics) çeliğin değerini 3 M€'ya çıkarır; elinizde çok sayıda bina kartı varsa çelik üretimini erken oyunda artırmak nakit tasarrufu sağlar.`
+      },
+      {
+        id: 53,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Titanyum (Titanium) kaynağı hangi kartlarda ve nasıl kullanılır?`,
+        cue: `Uzay etiketi ve 3 M€ değeri`,
+        shortAnswer: `Titanyum yalnızca Uzay (Space) etiketli kartların bedelini öderken küp başına 3 M€ değerinde kullanılabilir; fazla ödemede para üstü verilmez.`,
+        detail: `Hem kırmızı uzay olaylarını hem yeşil/mavi uzay projelerini titanyumla ödeyebilirsiniz. PhoboLog şirketi her titanyumu 4 M€ değerinde kullanır, ayrıca Advanced Alloys gibi kartlar hem çelik hem titanyum değerini +1 M€ artırabilir.`,
+        tip: `Uzay etiketli kartların çoğu yüksek maliyetli asteroit veya Jüpiter kartlarıdır; titanyum üretimi kurduğunuzda oyun boyunca bu pahalı kartları neredeyse bedavaya getirebilirsiniz.`
+      },
+      {
+        id: 54,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Temel oyundaki 11 kart etiketi (Tag) nelerdir?`,
+        cue: `Proje kartlarının sağ üst köşesi`,
+        shortAnswer: `Bina, Uzay, Enerji, Bilim, Jüpiter, Dünya, Bitki, Mikrop, Hayvan, Şehir ve Olay olmak üzere 11 etiket vardır (bir kartta 0–3 etiket bulunabilir).`,
+        detail: `Etiketlerin tek başına kuralı yoktur; güçleri diğer kartların, şirketlerin veya milat/ödüllerin onlara atıfta bulunmasından gelir. Örneğin Dünya etiketi Teractor'dan 3 M€ indirim alır, Bitki/Mikrop/Hayvan etiketleri ekoloji motorlarını tetikler, Enerji etiketleri güç indirimlerinden yararlanır.`,
+        tip: `Etiketsiz kartlar da vardır. Bir kartı seçerken yalnızca ham etkisine değil, üzerindeki etiketlerin diğer kartlarınızla kuracağı zincirleme sinerjiye de bakın.`
+      },
+      {
+        id: 55,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Kartların üzerindeki "Minimum" ve "Maksimum" önkoşullar nasıl yorumlanır?`,
+        cue: `Oynanma şartları ve sonradan değişen parametreler`,
+        shortAnswer: `"En çok" ifadesi yoksa tüm parametre şartları "en az" (minimum) olarak yorumlanır. Şart yalnızca kart oynanırken kontrol edilir; sonradan bozulması kartı etkilemez.`,
+        detail: `Örneğin "%5 Oksijen" yazan bir kart oksijen %5, %6 veya %14 iken oynanabilir. "En çok %8 Oksijen" yazan bir kart ise oksijen %9'a çıktığında artık oynanamaz. Ancak kartı %8'de oynadıysanız oksijen %9'a çıktığında kart masadan kalkmaz ve çalışmaya devam eder.`,
+        tip: `"Maksimum" koşullu erken oyun kartlarını (ör. Arctic Algae veya erken mikrop/bitki kartları) parametre eşiği geçilmeden önce ilk sıralarda oynamaya öncelik verin.`
+      },
+      {
+        id: 56,
+        category: `Kart Türleri ve Simgeler`,
+        question: `İkonlardaki kırmızı çerçeve ne anlama gelir ve Kaynak ile Üretim arasındaki fark nedir?`,
+        cue: `Saldırgan (Take-that) kart kuralları`,
+        shortAnswer: `Kırmızı çerçeve rakip oyuncuları (veya kendinizi) hedeflemeyi gösterir. Kaynak azaltmak isteğe bağlıdır/kısmi yapılabilir; ancak kırmızı çerçeveli ÜRETİM azaltması zorunludur!`,
+        detail: `Örneğin bir asteroit rakipten 3 bitki siliyorsa ve rakiplerde bitki yoksa kartı yine de oynayabilirsiniz (0 bitki silerek). Ancak bir kart kırmızı çerçeveli "1 bitki üretimi azalt" diyorsa ve hiçbir rakipte bitki üretimi yoksa kendi bitki üretiminizi azaltmak zorunda kalırsınız — yoksa kartı oynayamazsınız.`,
+        tip: `Kırmızı çerçeveli üretim çalma/azaltma kartlarını elinizde tutarken rakiplerin üretim seviyesini kontrol edin; kendi üretiminizi kesmek zorunda kalmayın.`
+      },
+      {
+        id: 57,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Hayvan ve Mikrop gibi standart dışı kaynaklar nerede birikir?`,
+        cue: `Kart üzeri kaynak biriktirme mekaniği`,
+        shortAnswer: `Oyuncu sahasında bulunmayan özel kaynaklar (Hayvan, Mikrop, Bilim vb.) doğrudan ilgili mavi kartın üzerinde biriktirilir.`,
+        detail: `Örneğin Büyükbaş (Livestock) kartının aksiyonunu her nesilde bir kez kullanarak kartın üzerine 1 hayvan küpü koyarsınız. Oyun sonunda bu kartların çoğu üzerindeki her küp için 1 ZP (veya her 2 küp için 1 ZP) verir. Bazı mikrop kartları ise üzerindeki mikropları harcayarak oksijen veya sıcaklık artırır.`,
+        tip: `Kart üzerine kaynak ekleyen kartları (ör. Symbiotic Fungus veya Large Convoy) aldığınızda, üzerinde 1 ZP/küp oranı olan hayvan kartlarını beslemek devasa puan patlaması yaratır.`
+      },
+      {
+        id: 58,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Bir kart simgesinin yanındaki yıldız (*) işareti neyi ifade eder?`,
+        cue: `Standart kural istisnası uyarısı`,
+        shortAnswer: `Yıldız (*) işareti, o kartın normal yerleştirme veya etki kurallarına bir istisna getirdiğini gösterir; mutlaka kart üzerindeki parantez içi açıklama okunmalıdır.`,
+        detail: `Örneğin normal şehirler başka şehirlere komşu olamazken, bir şehir kartında yıldız varsa (ör. Urbanized Area en az 2 şehre bitişik olmayı şart koşar) standart şehir kuralını geçersiz kılar. Benzer şekilde özel alanlara veya diğer karolara değmeyen yerleştirmeler de yıldızla belirtilir.`,
+        tip: `Yıldız gördüğünüz her kartta varsayımla oynamayın; parantez içindeki istisnayı okumak hatalı hamle yapmanızı önler.`
+      },
+      {
+        id: 59,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Jüpiter (Jovian) ve Bilim (Science) etiketlerinin geç oyundaki stratejik değeri nedir?`,
+        cue: `Çarpan kartları ve yüksek teknoloji`,
+        shortAnswer: `Bilim etiketleri ileri teknoloji ve kart çekme kartlarının kapısını açar; Jüpiter etiketleri ise oyun sonunda etiket başına +1 ZP veren çarpan kartlarıyla katlanır.`,
+        detail: `Jüpiter kartları genellikle pahalıdır ve titanyumla ödenir; ancak Io Mining Industries, Ganymede Colony veya Water Import from Europa gibi kartlar her Jüpiter etiketiniz için 1 ZP verdiğinden 4 Jüpiter etiketi + 3 çarpan kartı tek başına 12 ZP üretebilir.`,
+        tip: `Bilim ve Jüpiter motorları zaman ister. Eğer oyun hızlı bitiyorsa bu etiketlere aşırı yatırım yapmak yerine hemen puan/DD getiren kartlara yönelin.`
+      },
+      {
+        id: 60,
+        category: `Kart Türleri ve Simgeler`,
+        question: `Özel karolar (Special Tiles) ve Başkent (Capital) karosu nasıl çalışır?`,
+        cue: `Kahverengi altıgen simgeli eşsiz karolar`,
+        shortAnswer: `Özel karolar ilgili kartın yerleştirme kısıtına göre haritaya konulur ve üstüne renk küpünüz eklenir. Başkent karosu normal şehir gibi işler ama bitişik okyanuslardan da ekstra ZP alır.`,
+        detail: `Temel oyunda 11 özel karo vardır (Nükleer Bölge, Ticari Bölge, Doğal Koruma Alanı vb.). Sahiplerine özel gelir veya bitişik şehir bonusu verirler ve oyun sonunda Emlakçı ödülü sayımında karo olarak sayılırlar (ancak yeşillik veya şehir değildirler, Başkent hariç).`,
+        tip: `Özel karolarınızı (ör. Commercial District veya Ecological Zone) rakibin şehir kurmayı planladığı kilit kavşaklara veya okyanus kenarlarına yerleştirerek rakibi engelleyebilirsiniz.`
+      },
+
+      // ================= 6. TUR VE AKSİYON ZAMANLAMASI (61-70) =================
+      {
+        id: 61,
+        category: `Tur ve Aksiyon Zamanlaması`,
+        question: `Bir Nesil (raund) hangi 4 aşamadan (fazdan) oluşur?`,
+        cue: `Oyunun döngüsel akışı`,
+        shortAnswer: `1) Oyuncu Sırası Aşaması, 2) Araştırma Aşaması, 3) Hamle Aşaması, 4) Üretim Aşaması.`,
+        detail: `Her nesil Mars'ta geçen zamanı temsil eder. Oyunun ana gövdesi Hamle Aşaması'nda geçer; herkes pas geçtikten sonra kaynaklar toplanır ve bir sonraki nesle geçilir.`,
+        tip: `Üretim Aşaması'ndan hemen önce tüm mavi kartlarınızı kullandığınızdan ve elinizde 8'den fazla bitki/ısı kalıp kalmadığını kontrol ettiğinizden emin olun.`
+      },
+      {
+        id: 62,
+        category: `Tur ve Aksiyon Zamanlaması`,
+        question: `İlk (1.) Nesilde hangi aşamalar atlanır ve neden?`,
+        cue: `Kurulum ile 1. nesil bağlantısı`,
+        shortAnswer: `1. nesilde Oyuncu Sırası ve Araştırma aşamaları atlanır; oyun doğrudan 1. oyuncunun Hamle Aşaması ile başlar.`,
+        detail: `Bunun nedeni başlangıç kurulumunda birinci oyuncunun zaten belirlenmiş olması ve oyuncuların 10 başlangıç kartı arasından seçimlerini (ilk araştırmayı) zaten yapmış olmasıdır. Bazı şirketlerin zorunlu ilk hamlesi (ör. Tharsis Cumhuriyeti'nin ilk şehir koyması) Hamle Aşaması'nın başında yapılır.`,
+        tip: `Tharsis Cumhuriyeti'nin zorunlu ilk şehri, Hamle Aşaması'ndaki 1 veya 2 aksiyonluk ilk turunun ilk hamlesi sayılır; yani isterse ikinci hamle olarak başka bir aksiyon daha yapabilir.`
+      },
+      {
+        id: 63,
+        category: `Tur ve Aksiyon Zamanlaması`,
+        question: `Oyuncu Sırası ve Araştırma Aşaması'nda neler gerçekleşir?`,
+        cue: `Yeni nesil başlangıcı ve 4 kart seçimi`,
+        shortAnswer: `İlk oyuncu markası saat yönünde geçer, nesil markası 1 artar. Ardından her oyuncu 4 proje kartı çeker ve elinde tutmak istediği her kart için 3 M€ öder.`,
+        detail: `Oyunda el limiti yoktur; dilerseniz 4 kartın tamamını (12 M€) alabilir, dilerseniz 0 kart alıp hiç para ödemeden geçebilirsiniz. Seçilmeyen kartlar kapalı olarak ıskartaya gider. Draft varyantı oynanıyorsa 4 kart oyuncular arasında döndürülerek seçilir.`,
+        tip: `Araştırma aşamasında ortalama 1–2 gerçekten güçlü kart tutmak yeterlidir; işe yaramayacak kartlara 3 M€ vermek ekonomiyi yavaşlatır.`
+      },
+      {
+        id: 64,
+        category: `Tur ve Aksiyon Zamanlaması`,
+        question: `Hamle Aşaması'nda sıra size geldiğinde kaç hamle yapabilirsiniz?`,
+        cue: `1 veya 2 aksiyon özgürlüğü`,
+        shortAnswer: `Turunuzda 7 hamle seçeneğinden istediğiniz 1 veya 2 tanesini yapabilirsiniz (aynı hamleyi iki kez yapmak da serbesttir).`,
+        detail: `Hamleler şunlardır: Kart oynama, Standart proje kullanma, Milat talep etme, Ödül fonlama, Mavi kart aksiyonu kullanma, 8 bitkiyle yeşillik koyma, 8 ısıyla sıcaklık artırma. Herkes pas diyene kadar masa etrafında turlar dönmeye devam eder; yani bir nesilde toplam hamle sayınız sınırsızdır.`,
+        tip: `Hamle sayınız sınırlı olmadığı için bir nesilde paranız ve kartınız yettiği sürece 5–10 tur boyunca arka arkaya hamle yapabilirsiniz.`
+      },
+      {
+        id: 65,
+        category: `Tur ve Aksiyon Zamanlaması`,
+        question: `Hamle Aşaması'nda "Pas" (Pass) demenin sonucu nedir?`,
+        cue: `Nesilden çekilme kuralı`,
+        shortAnswer: `Turunuzda hiç hamle yapmazsanız o nesil için pas geçmiş olursunuz; o nesil bitene kadar artık başka hiçbir hamle yapamazsınız.`,
+        detail: `Tüm oyuncular pas dediğinde Hamle Aşaması sona erer ve Üretim Aşaması'na geçilir. Bu nedenle elinizde kullanılmamış bir mavi kart aksiyonu, 8 bitki veya 8 ısı varsa pas demeden önce mutlaka harcamalısınız.`,
+        tip: `Rakipleriniz pas geçtikten sonra siz tek başınıza kalan tüm hamlelerinizi hiçbir müdahale riski olmadan (ör. bitkilerinizi yakacak kimse kalmadığında) rahatça yapabilirsiniz.`
+      },
+      {
+        id: 66,
+        category: `Tur ve Aksiyon Zamanlaması`,
+        question: `Turunuzda ne zaman 1 aksiyon, ne zaman 2 aksiyon kullanmak daha avantajlıdır?`,
+        cue: `Deneyimli oyuncu ile acemi oyuncu arasındaki zamanlama farkı`,
+        shortAnswer: `1 aksiyon bilgi toplamak ve milat/bonus yarışında esneklik korumak için; 2 aksiyon ise kritik bir komboyu rakip bozmadan tamamlamak için kullanılır.`,
+        detail: `Ekşi Şeyler rehberine göre acemi oyuncular her tur otomatik 2 aksiyon yapar ve hamlelerini erken tüketir. Oysa 1 aksiyonla yavaş oynamak, diğer oyuncuların pas geçmesini bekleyip milatları, DD bonus adımlarını veya haritadaki boşlukları kapmayı kolaylaştırır. Buna karşın, örneğin 8 bitkiyi yeşilliğe çevirip hemen arkasından Bahçıvan miladını almak gibi durumlarda 2 aksiyon şarttır.`,
+        tip: `Sıcaklık -2°C veya Oksijen %7 iken tek aksiyonla yaklaştığınızda rakip bonusu kapabilir; bu yüzden bonus adımına kendiniz 2 aksiyonluk komboyla ulaşın.`
+      },
+      {
+        id: 67,
+        category: `Tur ve Aksiyon Zamanlaması`,
+        question: `Üretim Aşaması'nda işlemler hangi kesin sırayla yapılır?`,
+        cue: `Enerji dönüşümü, gelir ve kaynak toplama`,
+        shortAnswer: `1) Harcanmamış enerjiler ısıya aktarılır, 2) Her oyuncu DD + M€ üretimi kadar M€ ve diğer 5 kaynaktan üretim seviyesi kadar küp alır, 3) Mavi kartlardaki kullanım küpleri kaldırılır.`,
+        detail: `Bu aşama tüm oyuncular tarafından aynı anda gerçekleştirilebilir. M€ üretiminiz negatifse bile DD ile toplanır (ör. 25 DD + (-3) = 22 M€). Yeni alınan enerjiler ısıya hemen dönüşmez; onlar bir sonraki nesilde kullanılmak üzere enerji kutusunda kalır.`,
+        tip: `Üretim aşamasında önce enerjiyi ısıya kaydırmayı unutmamak için "önce temizle, sonra üret" kuralını alışkanlık edinin.`
+      },
+      {
+        id: 68,
+        category: `Tur ve Aksiyon Zamanlaması`,
+        question: `Bir hamle aynı anda birden fazla kartın pasif etkisini tetiklerse sıra nasıl belirlenir?`,
+        cue: `Çoklu tetiklenme (trigger) kuralı`,
+        shortAnswer: `Etkiler başka oyuncuları ilgilendiriyor olsa bile, tetiklenen tüm etkilerin gerçekleşme sırasına turunu oynayan aktif oyuncu karar verir.`,
+        detail: `Örneğin bir şehir kurduğunuzda hem kendi Rover Construction kartınız 2 M€ veriyor hem de rakibin Tharsis Cumhuriyeti 1 M€ üretimi alıyor olabilir; sırayı hamleyi yapan oyuncu belirler. Genellikle kaynak sırası önemlidir.`,
+        tip: `Özellikle kendi kartlarınız arasında tetiklenme sırası seçerken önce kart çektiren veya üretim artıran etkiyi uygulamak hamlenizi optimize edebilir.`
+      },
+      {
+        id: 69,
+        category: `Tur ve Aksiyon Zamanlaması`,
+        question: `Üç küresel parametre tamamlandığında oyun anında biter mi?`,
+        cue: `Son nesil akışı`,
+        shortAnswer: `Hayır! Üçüncü parametre de hedefe ulaştığında Hamle Aşaması normal şekilde devam eder, herkes pas geçince o neslin Üretim Aşaması yapılır ve ardından oyun biter.`,
+        detail: `Bu kural çok önemlidir: Son parametreyi tamamlayan oyuncu oyunu anında bitirmiş olmaz. Masadaki diğer oyuncular ellerindeki ZP kartlarını, şehirlerini ve ödül hamlelerini o neslin sonuna kadar oynamaya devam edebilirler.`,
+        tip: `Son parametre dolduğunda paniklemeyin; o neslin sonunda bir Üretim Aşaması daha yapılacağını ve Son Yeşillik hakkınız olacağını bilerek ZP kartlarınızı oynayın.`
+      },
+      {
+        id: 70,
+        category: `Tur ve Aksiyon Zamanlaması`,
+        question: `Son Üretim Aşaması'ndan sonra gerçekleşen "Son Yeşillik Dönüşümü" kuralı nedir?`,
+        cue: `Oyun sonu bitki eritme şansı`,
+        shortAnswer: `Son Üretim Aşaması'nın ardından, oyuncu sırasına göre her oyuncu elinde biriken 8'li bitki gruplarını yeşillik karosuna çevirmek için son bir şans elde eder.`,
+        detail: `Son Üretim'de oyuncular yeniden bitki üretmiş olacakları için kurallar bu bitkilerin çöpe gitmemesini sağlar. Oyuncu sırasıyla tüm hamlelerini yaparlar (1 veya 2 değil, tüm bitkilerini bitirene kadar sırayla 1'er karo koyarlar). Oksijen zaten %14 olduğu için DD artmaz ama karo ZP'si, şehir komşuluğu ve alan bonusu alınır.`,
+        tip: `Son nesilde şehirlerinizi yerleştirirken haritada kendi şehirlerinizin yanında boş alan bırakın ki Son Yeşillik aşamasında üreteceğiniz son bitkilerle oraları doldurabilin.`
+      },
+
+      // ================= 7. OYUN SONU PUANLAMA VE STRATEJİLER (71-80) =================
+      {
+        id: 71,
+        category: `Oyun Sonu Puanlama ve Stratejiler`,
+        question: `Oyun sonu toplam Zafer Puanı (ZP) hangi 5 ana kalemden hesaplanır?`,
+        cue: `Resmi 5 adımlı puanlama sırası`,
+        shortAnswer: `1) Ulaşılan DD, 2) Ödüller (5 / 2 ZP), 3) Milatlar (5 ZP), 4) Oyun Sahası (Yeşillik ve Şehir karoları), 5) Proje Kartları (üzerinde küp birikenler ve tüm oynanan kartların ZP'leri).`,
+        detail: `Kural kitapçığı, karışıklığı önlemek için bir oyuncunun herkesin puanını sırayla DD göstergesi üzerinde ilerleterek saymasını önerir. Kapalı duran kırmızı olay kartlarındaki ZP'ler ile Jüpiter çarpan kartlarının ZP'leri de 5. adımda mutlaka sayılır.`,
+        tip: `Oyun sırasında kendi toplam puanınızı kabaca takip edin; bu sayede son nesilde puan getiren bir kart oynamak mı yoksa ödül fonlamak mı daha kârlı kolayca görürsünüz.`
+      },
+      {
+        id: 72,
+        category: `Oyun Sonu Puanlama ve Stratejiler`,
+        question: `Oyun sahasındaki Yeşillik ve Şehir karoları puanlamada nasıl hesaplanır?`,
+        cue: `Komşuluk sinerjisi`,
+        shortAnswer: `Her Yeşillik karosu sahibine 1 ZP kazandırır. Her Şehir karosu ise kime ait olursa olsun kendisine bitişik her Yeşillik karosu için sahibine 1'er ZP kazandırır.`,
+        detail: `İyi yerleşmiş bir şehir karosu etrafındaki 6 altıgenin tamamı yeşillikle çevriliyse sahibine tek başına 6 ZP kazandırır. Başkasına ait yeşillik karoları da sizin şehrinize komşuysa size 1'er ZP verir. Tarafsız veya özel karolar (Başkent hariç) ekstra komşuluk puanı vermez.`,
+        tip: `İki şehriniz arasında 2 karelik boşluk bırakarak ortak bir "yeşillik koridoru" oluşturursanız, araya koyduğunuz tek bir yeşillik her iki şehrinize de +1'er ZP (toplam 3 ZP) yazdırır!`
+      },
+      {
+        id: 73,
+        category: `Oyun Sonu Puanlama ve Stratejiler`,
+        question: `Erken oyunda (ilk nesillerde) acemilerin en sık yaptığı 3 hata nedir?`,
+        cue: `Puanlardan önce gelir elde etme ilkesi`,
+        shortAnswer: `Erken oyunda 1) Şehir inşa etmek, 2) Büyük bilim sistemleri kurmak (mavi kartlar), 3) Pahalı ZP motorları kurmaya çalışmak en yaygın acemi hatalarıdır.`,
+        detail: `Ekşi Şeyler strateji rehberine göre oyunun başındaki tek hedefiniz sağlam bir ekonomi ve üretim kurmaktır. Yüksek gereksinimli ve yüksek maliyetli kartlar erken oyunda nakdinizi kilitler. Bunun yerine M€, çelik, titanyum, enerji ve ısı üretimini artıran kartlara öncelik vermelisiniz.`,
+        tip: `1–3. nesillerde aldığınız her M€ üretimi oyun sonuna kadar 6–8 kez katlanırken, 1. nesilde aldığınız çıplak 1 ZP size hiç gelir getirmez.`
+      },
+      {
+        id: 74,
+        category: `Oyun Sonu Puanlama ve Stratejiler`,
+        question: `Kurulumda ve Araştırma Aşaması'nda neden elde sadece 4–6 kart tutulmalıdır?`,
+        cue: `Nakit akışı ve karar yorgunluğu dengesi`,
+        shortAnswer: `Tuttuğunuz her kart 3 M€ nakit tüketir; başlangıçta çok fazla kart tutmak erken ekonominizi zayıflatır. 4–6 odaklı kart tutmak en sağlıklı dengedir.`,
+        detail: `10 kartın tamamını tutarsanız 30 M€ ödersiniz ve şirketinizin parası o kartları oynamaya yetmez. Elinizde önümüzdeki 1–2 nesilde gerçekten oynayabileceğiniz ve şirketinizle uyumlu kartları seçmek hem paranızı korur hem de stratejik odağınızı netleştirir.`,
+        tip: `Bir kartı almadan önce kendinize şu soruyu sorun: "Bu kartı önümüzdeki 2 nesil içinde oynayacak mıyım?" Cevap hayırsa ve aşırı nadir bir kart değilse 3 M€'yu cebinizde tutun.`
+      },
+      {
+        id: 75,
+        category: `Oyun Sonu Puanlama ve Stratejiler`,
+        question: `Şirket seçimi ile proje kartları arasındaki sinerji nasıl kurulur?`,
+        cue: `Karar yorgunluğunu azaltma stratejisi`,
+        shortAnswer: `Başlangıç şirketinizin güçlü yönlerini (indirim, kaynak veya başlangıç kuralı) destekleyen kartlara yönelmek verimi katlar ve karar yorgunluğunu azaltır.`,
+        detail: `Örneğin PhoboLog aldıysanız uzay/titanyum kartlarına, ThorGate aldıysanız güç/enerji kartlarına, Tharsis Cumhuriyeti aldıysanız şehir kartlarına öncelik verin. Şirketinizle hiçbir bağı olmayan ama kâğıt üstünde cazip görünen kartlar stratejinizi dağıtır.`,
+        tip: `Şirketinizi seçmeden önce dağıtılan 10 proje kartının tamamına bakın; elinizdeki kartlarla en güçlü sinerjiyi kuran şirketi seçin, şirketi seçip kartları ona uydurmaya çalışmayın.`
+      },
+      {
+        id: 76,
+        category: `Oyun Sonu Puanlama ve Stratejiler`,
+        question: `Mavi aksiyon kartları etrafında kombinasyon kurarken nelere dikkat edilmelidir?`,
+        cue: `Aktivasyon maliyeti ve 5 kullanım alanı`,
+        shortAnswer: `Mavi kartlar puan üretimi, kaynak dönüşümü, oksijen artışı, kart çekme ve pasif bonus için kullanılır; oynamadan önce aktivasyon maliyetini karşılayacağınızdan emin olun.`,
+        detail: `Mavi kartların gücü her nesilde ücretsiz veya çok ucuza tekrarlanabilmesindedir. Bir mavi kartı erken oyunda ne kadar çok çalıştırırsanız toplam getirisi o kadar büyür. Mavi kartları oynarken gerekli enerji/M€ desteğini önceden hazırlayın.`,
+        tip: `Örneğin "2 M€ ödeyip 1 kart çek" veya "1 enerji harcayıp oksijen artır" gibi mavi kartları 6–7 nesil çalıştırmak tek bir karttan 10+ ZP veya devasa kaynak avantajı yaratır.`
+      },
+      {
+        id: 77,
+        category: `Oyun Sonu Puanlama ve Stratejiler`,
+        question: `Bir proje kartının gerçek Yatırım Getirisi (ROI) nasıl değerlendirilir?`,
+        cue: `3 M€ satın alma + oynama bedeli vs kalan nesil sayısı`,
+        shortAnswer: `Kartın toplam maliyeti (3 M€ alım + kart bedeli) ile sağlayacağı gelir/kaynak artışını oyunun kalan tahmini nesil sayısıyla çarparak kıyaslarsınız.`,
+        detail: `Örneğin maliyeti 11+3=14 M€ olan ve +2 M€ üretimi veren bir kart kendini 7 nesilde amorti eder; 2. nesilde harikadır ama 8. nesilde zarardır. Oyunun geç safhasında artık üretim kartları yerine doğrudan ZP veya DD veren kartlar yüksek ROI sunar.`,
+        tip: `Standart oyunda genellikle 1 ZP'nin geç oyun değeri yaklaşık 5–6 M€ kabul edilir; son nesillerde kart alırken "1 ZP başına kaç M€ ödüyorum?" hesabını yapın.`
+      },
+      {
+        id: 78,
+        category: `Oyun Sonu Puanlama ve Stratejiler`,
+        question: `Ormanlara (Yeşillik karolarına) odaklanmak neden kendi kendini finanse eden bir stratejidir?`,
+        cue: `Çifte puan ve nakit geri dönüşü`,
+        shortAnswer: `Bir yeşillik karosu oksijenle +1 DD (hem puan hem gelir), harita bonusu, okyanus komşuluğu (+2 M€), kendi 1 ZP'si ve dost şehir yanında ekstra +1 ZP kazandırır.`,
+        detail: `Ekşi Şeyler rehberine göre şehirler oyunun kazanılması için gerekli olsa da, yerleştirilebilecek orman sayısı ve boş alanlar sınırlıdır. Agresif yeşillik dikmek zorunda değilsiniz ama hem puan tabanınızı yükseltmek hem de kendi şehirlerinizi beslemek için ormanlara mutlaka ihtiyacınız vardır.`,
+        tip: `Yeşilliklerinizi rakiplerin şehirlerinin yanına kaptırmamak için kendi şehirlerinizin etrafında planlı şekilde zincirleyin.`
+      },
+      {
+        id: 79,
+        category: `Oyun Sonu Puanlama ve Stratejiler`,
+        question: `Rakipleri takip etmek oyunun akışını nasıl değiştirir?`,
+        cue: `Kaynak, üretim ve şirket gözetimi`,
+        shortAnswer: `Rakiplerin kaynak küplerini, üretimlerini ve şirketlerini izleyerek hedeflerini öngörebilir, bitki veya üretim azaltan projelerle stratejilerini zayıflatabilirsiniz.`,
+        detail: `Örneğin Ecoline oynayan bir rakip 6–7 bitki biriktirdiyse, elinizdeki bitki silen kırmızı olay kartını rakip 8 bitkiye ulaşıp yeşillik koymadan tam zamanında atarak Bahçıvan miladını ve puanını engelleyebilirsiniz. Aynı şekilde rakiplerin Bilim veya Bina etiketlerini saymak Milat/Ödül yarışında sizi önde tutar.`,
+        tip: `Sadece kendi önünüze bakmayın; rakiplerin elindeki kart sayısını ve harcamadığı M€ miktarını takip ederek hangi miladı veya standart projeyi planladıklarını tahmin edin.`
+      },
+      {
+        id: 80,
+        category: `Oyun Sonu Puanlama ve Stratejiler`,
+        question: `Oyunun son nesillerinde haritada zafer puanını maksimize eden en güçlü kapanış hamlesi nedir?`,
+        cue: `Geç oyun şehirleşmesi ve kaynak boşaltma`,
+        shortAnswer: `Son 1–2 nesilde elinizdeki tüm üretim kaynaklarını (çelik, titanyum, M€) ZP kartlarına ve haritada yeşilliklerin yoğunlaştığı noktalara Şehir kurmaya yönlendirin.`,
+        detail: `Erken oyunda kaçınılması gereken pahalı şehirler, son nesilde etrafında 4–5 yeşillik toplanmış boşluklara konulduğunda tek hamlede 4–5 ZP (25 M€ standart proje bile olsa ZP başına ~5 M€!) verir. Ayrıca elinizdeki harcanmamış çelik/titanyumu son turda mutlaka etiketli ZP kartlarına boşaltın (Madenci ödülü için bilerek tutmuyorsanız).`,
+        tip: `Son nesilde artık üretim artıran kartlar almayın; tüm dikkatinizi DD, şehir komşulukları, ZP kartları ve Son Yeşillik dönüşümüne verin.`
+      }
+    ];
+
+    // App State
+    let appState = {
+      progress: {},
+      category: 'all',
+      statusFilter: 'all',
+      searchQuery: '',
+      viewMode: 'grid'
+    };
+
+    let cardOrder = CARDS_DATA.map(function (c) { return c.id; });
+    let flippedMap = {};
+    let expandedMap = {};
+    let studyIndex = 0;
+
+    function getCardStatus(id) {
+      return appState.progress[String(id)] || 'unseen';
+    }
+
+    function getStatusLabel(status) {
+      if (status === 'learned') return `Öğrenildi`;
+      if (status === 'review') return `Tekrar Et`;
+      return `Yeni`;
+    }
+
+    function getFilteredCards() {
+      const q = appState.searchQuery.trim().toLocaleLowerCase('tr-TR');
+      const cardById = {};
+      CARDS_DATA.forEach(function (c) { cardById[c.id] = c; });
+
+      const result = [];
+      cardOrder.forEach(function (id) {
+        const card = cardById[id];
+        if (!card) return;
+        if (appState.category !== 'all' && card.category !== appState.category) return;
+        const st = getCardStatus(card.id);
+        if (appState.statusFilter !== 'all' && st !== appState.statusFilter) return;
+        if (q) {
+          const idTag = `#${String(card.id).padStart(2, '0')}`;
+          const haystack = `${idTag} ${card.id} ${card.category} ${card.question} ${card.cue} ${card.shortAnswer} ${card.detail} ${card.tip}`.toLocaleLowerCase('tr-TR');
+          if (haystack.indexOf(q) === -1) return;
+        }
+        result.push(card);
+      });
+      return result;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildCardHtml(card) {
+      const idStr = String(card.id).padStart(2, '0');
+      const status = getCardStatus(card.id);
+      const isFlipped = Boolean(flippedMap[card.id]);
+      const isExpanded = Boolean(expandedMap[card.id]);
+      const statusClass = status === 'learned' ? 'status-learned' : (status === 'review' ? 'status-review' : '');
+      const flippedClass = isFlipped ? ' is-flipped' : '';
+      const learnedActive = status === 'learned' ? ' is-learned' : '';
+      const reviewActive = status === 'review' ? ' is-review' : '';
+
+      return `
+        <article class="card-wrapper" data-card-id="${card.id}" data-status="${status}">
+          <div class="flashcard${flippedClass}" id="flashcard-${card.id}">
+            <!-- FRONT FACE -->
+            <div class="card-face card-face-front" onclick="toggleFlip(${card.id})" role="button" tabindex="${isFlipped ? '-1' : '0'}" aria-label="Kart ${idStr}: ${escapeHtml(card.question)}. Yanıtı görmek için çevir." onkeydown="handleFrontKeydown(event, ${card.id})">
+              <div class="card-head">
+                <div class="card-meta-left">
+                  <span class="card-num">#${idStr} / 80</span>
+                  <span class="badge-cat">${escapeHtml(card.category)}</span>
+                </div>
+                <span class="badge-status ${statusClass}">${getStatusLabel(status)}</span>
+              </div>
+              <div class="card-front-body">
+                <h2 class="card-question">${escapeHtml(card.question)}</h2>
+                <p class="card-cue">${escapeHtml(card.cue)}</p>
+              </div>
+              <div class="card-foot">
+                <span class="flip-prompt">Yanıt için karta dokunun</span>
+                <span class="btn-compact" aria-hidden="true">
+                  Çevir
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- BACK FACE -->
+            <div class="card-face card-face-back" aria-hidden="${isFlipped ? 'false' : 'true'}">
+              <div class="card-head">
+                <div class="card-meta-left">
+                  <span class="card-num">#${idStr}</span>
+                  <span class="badge-cat">${escapeHtml(card.category)}</span>
+                </div>
+                <button type="button" class="btn-compact" onclick="toggleFlip(${card.id})" tabindex="${isFlipped ? '0' : '-1'}" aria-label="Kart ${idStr} ön yüze çevir">
+                  Ön Yüz
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                </button>
+              </div>
+
+              <div class="card-back-body">
+                <div class="short-answer-box">
+                  <span class="section-tag">Kısa Yanıt</span>
+                  <p class="short-answer-text">${escapeHtml(card.shortAnswer)}</p>
+                </div>
+
+                <div>
+                  <button type="button" class="accordion-toggle" aria-expanded="${isExpanded ? 'true' : 'false'}" onclick="toggleDetail(${card.id})" tabindex="${isFlipped ? '0' : '-1'}">
+                    <span>Detaylı Açıklama ve Stratejik İpucu</span>
+                    <span class="accordion-chevron" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </button>
+                  <div class="accordion-content" id="detail-${card.id}" ${isExpanded ? '' : 'hidden'}>
+                    <div class="detail-box">
+                      <span class="section-tag">Detaylı Açıklama</span>
+                      <p>${escapeHtml(card.detail)}</p>
+                    </div>
+                    <div class="tip-box">
+                      <span class="tip-tag">Stratejik İpucu</span>
+                      <p>${escapeHtml(card.tip)}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="back-actions">
+                <div class="learning-btns">
+                  <button type="button" class="btn-status${reviewActive}" onclick="setCardStatus(${card.id}, 'review')" tabindex="${isFlipped ? '0' : '-1'}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Tekrar Et
+                  </button>
+                  <button type="button" class="btn-status${learnedActive}" onclick="setCardStatus(${card.id}, 'learned')" tabindex="${isFlipped ? '0' : '-1'}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    Öğrendim
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function updateTelemetry(filteredCount) {
+      const total = CARDS_DATA.length;
+      let learnedCount = 0;
+      let reviewCount = 0;
+
+      CARDS_DATA.forEach(function (c) {
+        const st = getCardStatus(c.id);
+        if (st === 'learned') learnedCount += 1;
+        else if (st === 'review') reviewCount += 1;
+      });
+
+      const unseenCount = total - learnedCount - reviewCount;
+      const learnedPct = Math.round((learnedCount / total) * 100);
+      const reviewPct = Math.round((reviewCount / total) * 100);
+
+      const elTotal = document.getElementById('kpi-total');
+      const elVis = document.getElementById('kpi-visible-note');
+      const elLearned = document.getElementById('kpi-learned');
+      const elLearnedPct = document.getElementById('kpi-learned-pct');
+      const elReview = document.getElementById('kpi-review');
+      const elReviewNote = document.getElementById('kpi-review-note');
+      const elUnseen = document.getElementById('kpi-unseen');
+      const elBarLearned = document.getElementById('bar-learned');
+      const elSegLearned = document.getElementById('seg-learned');
+      const elSegReview = document.getElementById('seg-review');
+
+      if (elTotal) elTotal.textContent = String(total);
+      if (elVis) elVis.textContent = `${filteredCount} görüntüleniyor`;
+      if (elLearned) elLearned.textContent = String(learnedCount);
+      if (elLearnedPct) elLearnedPct.textContent = `%${learnedPct} tamamlandı`;
+      if (elReview) elReview.textContent = String(reviewCount);
+      if (elReviewNote) elReviewNote.textContent = reviewCount > 0 ? `${reviewCount} kart pekiştirme bekliyor` : `Henüz işaretlenmedi`;
+      if (elUnseen) elUnseen.textContent = String(unseenCount);
+      if (elBarLearned) elBarLearned.style.width = `${learnedPct}%`;
+      if (elSegLearned) elSegLearned.style.width = `${learnedPct}%`;
+      if (elSegReview) elSegReview.style.width = `${reviewPct}%`;
+    }
+
+    function renderCategoryStrip() {
+      const strip = document.getElementById('category-strip');
+      if (!strip) return;
+
+      const counts = { all: CARDS_DATA.length };
+      CARDS_DATA.forEach(function (c) {
+        counts[c.category] = (counts[c.category] || 0) + 1;
+      });
+
+      strip.innerHTML = CATEGORIES.map(function (cat) {
+        const active = appState.category === cat.id ? 'true' : 'false';
+        const cnt = counts[cat.id] || 0;
+        return `
+          <button type="button" class="cat-chip" aria-pressed="${active}" onclick="setCategory('${cat.id}')">
+            <span>${escapeHtml(cat.label)}</span>
+            <span class="cat-count">${cnt}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderView() {
+      const filtered = getFilteredCards();
+      updateTelemetry(filtered.length);
+      renderCategoryStrip();
+
+      const summaryEl = document.getElementById('results-summary');
+      const filterBadgeEl = document.getElementById('active-filter-badge');
+      const catObj = CATEGORIES.find(function (c) { return c.id === appState.category; });
+      const catLabel = catObj ? catObj.label : `Tümü`;
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `Gösterilen: <strong>${filtered.length} / ${CARDS_DATA.length}</strong> kart · ${escapeHtml(catLabel)}`;
+      }
+      if (filterBadgeEl) {
+        const modeTxt = appState.viewMode === 'study' ? `TEKLİ ÇALIŞMA` : `KART IZGARASI`;
+        filterBadgeEl.textContent = `${modeTxt} · ${catLabel.toLocaleUpperCase('tr-TR')}`;
+      }
+
+      const gridEl = document.getElementById('cards-grid');
+      const studyEl = document.getElementById('study-stage');
+      const emptyEl = document.getElementById('empty-state');
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      if (clearBtn) {
+        if (appState.searchQuery.length > 0) clearBtn.removeAttribute('hidden');
+        else clearBtn.setAttribute('hidden', '');
+      }
+
+      const btnGrid = document.getElementById('btn-mode-grid');
+      const btnStudy = document.getElementById('btn-mode-study');
+      if (btnGrid && btnStudy) {
+        btnGrid.classList.toggle('btn-active', appState.viewMode === 'grid');
+        btnStudy.classList.toggle('btn-active', appState.viewMode === 'study');
+      }
+
+      if (filtered.length === 0) {
+        if (gridEl) gridEl.setAttribute('hidden', '');
+        if (studyEl) studyEl.setAttribute('hidden', '');
+        if (emptyEl) emptyEl.removeAttribute('hidden');
+        return;
+      }
+
+      if (emptyEl) emptyEl.setAttribute('hidden', '');
+
+      if (appState.viewMode === 'grid') {
+        if (studyEl) studyEl.setAttribute('hidden', '');
+        if (gridEl) {
+          gridEl.removeAttribute('hidden');
+          gridEl.innerHTML = filtered.map(buildCardHtml).join('');
+        }
+      } else {
+        if (gridEl) gridEl.setAttribute('hidden', '');
+        if (studyEl) {
+          studyEl.removeAttribute('hidden');
+          if (studyIndex >= filtered.length) studyIndex = filtered.length - 1;
+          if (studyIndex < 0) studyIndex = 0;
+
+          const currentCard = filtered[studyIndex];
+          const counterEl = document.getElementById('study-counter');
+          const slotEl = document.getElementById('study-card-slot');
+          const prevBtn = document.getElementById('study-prev-btn');
+          const nextBtn = document.getElementById('study-next-btn');
+
+          if (counterEl) counterEl.textContent = `Kart ${studyIndex + 1} / ${filtered.length} (#${String(currentCard.id).padStart(2, '0')})`;
+          if (slotEl) slotEl.innerHTML = buildCardHtml(currentCard);
+          if (prevBtn) prevBtn.disabled = studyIndex === 0;
+          if (nextBtn) nextBtn.disabled = studyIndex === filtered.length - 1;
+        }
+      }
+    }
+
+    async function persistState() {
+      const syncLabel = document.getElementById('sync-status-label');
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (syncLabel) syncLabel.textContent = `İLERLEME KAYDEDİLDİ`;
+        } catch (err) {
+          if (syncLabel) syncLabel.textContent = `YEREL OTURUM`;
+        }
+      }
+    }
+
+function applyFlipDomState(cardId, isFlipped) {
+      const flashEls = document.querySelectorAll(`[data-card-id="${cardId}"] .flashcard`);
+      if (!flashEls.length) return false;
+
+      flashEls.forEach(function (flashEl) {
+        flashEl.classList.toggle('is-flipped', isFlipped);
+
+        const frontEl = flashEl.querySelector('.card-face-front');
+        const backEl = flashEl.querySelector('.card-face-back');
+        if (frontEl) frontEl.setAttribute('tabindex', isFlipped ? '-1' : '0');
+        if (backEl) {
+          backEl.setAttribute('aria-hidden', isFlipped ? 'false' : 'true');
+          backEl.querySelectorAll('button').forEach(function (btn) {
+            btn.setAttribute('tabindex', isFlipped ? '0' : '-1');
+          });
+        }
+      });
+      return true;
+    }
+
+    function toggleFlip(cardId) {
+      const nextState = !flippedMap[cardId];
+      flippedMap[cardId] = nextState;
+      if (!applyFlipDomState(cardId, nextState)) {
+        renderView();
+      }
+    }
+
+    function handleFrontKeydown(event, cardId) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleFlip(cardId);
+      }
+    }
+
+    function toggleDetail(cardId) {
+      expandedMap[cardId] = !expandedMap[cardId];
+      renderView();
+    }
+
+    function setCardStatus(cardId, newStatus) {
+      const key = String(cardId);
+      if (appState.progress[key] === newStatus) {
+        delete appState.progress[key];
+      } else {
+        appState.progress[key] = newStatus;
+      }
+      renderView();
+      persistState();
+    }
+
+    function setCategory(catId) {
+      appState.category = catId;
+      studyIndex = 0;
+      renderView();
+      persistState();
+    }
+
+    function handleStatusFilterChange(val) {
+      appState.statusFilter = val;
+      studyIndex = 0;
+      renderView();
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      studyIndex = 0;
+      renderView();
+    }
+
+    function clearSearch() {
+      appState.searchQuery = '';
+      const input = document.getElementById('search-input');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      studyIndex = 0;
+      renderView();
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      renderView();
+      persistState();
+    }
+
+    function stepStudyCard(delta) {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return;
+      const next = studyIndex + delta;
+      if (next >= 0 && next < filtered.length) {
+        studyIndex = next;
+        renderView();
+      }
+    }
+
+    function flipAllVisible(toBack) {
+      const filtered = getFilteredCards();
+      filtered.forEach(function (c) {
+        flippedMap[c.id] = toBack;
+        applyFlipDomState(c.id, toBack);
+      });
+    }
+
+    function shuffleVisibleCards() {
+      for (let i = cardOrder.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = cardOrder[i];
+        cardOrder[i] = cardOrder[j];
+        cardOrder[j] = temp;
+      }
+      studyIndex = 0;
+      renderView();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = `Onaylamak için tekrar tıklayın`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.textContent = `İlerlemeyi Sıfırla`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = `İlerlemeyi Sıfırla`;
+      appState.progress = {};
+      flippedMap = {};
+      expandedMap = {};
+      renderView();
+      persistState();
+    }
+
+    function resetAllFilters() {
+      appState.category = 'all';
+      appState.statusFilter = 'all';
+      appState.searchQuery = '';
+      studyIndex = 0;
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      const sel = document.getElementById('status-filter');
+      if (sel) sel.value = 'all';
+      renderView();
+      persistState();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (appState.viewMode !== 'study') return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA') return;
+
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return;
+      const current = filtered[studyIndex];
+      if (!current) return;
+
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepStudyCard(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepStudyCard(-1);
+      } else if (e.key === ' ' && activeTag !== 'BUTTON') {
+        e.preventDefault();
+        toggleFlip(current.id);
+      } else if (e.key === '1') {
+        e.preventDefault();
+        setCardStatus(current.id, 'learned');
+      } else if (e.key === '2') {
+        e.preventDefault();
+        setCardStatus(current.id, 'review');
+      }
+    });
+
+    async function initApp() {
+      try {
+        const savedTheme = localStorage.getItem('tm_atlas_theme');
+        if (savedTheme && THEME_NAMES[savedTheme]) {
+          setTheme(savedTheme);
+        }
+      } catch (e) {}
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.progress && typeof saved.progress === 'object') {
+              appState.progress = saved.progress;
+            }
+            if (typeof saved.category === 'string') {
+              appState.category = saved.category;
+            }
+            if (typeof saved.statusFilter === 'string') {
+              appState.statusFilter = saved.statusFilter;
+            }
+            if (typeof saved.viewMode === 'string') {
+              appState.viewMode = saved.viewMode;
+            }
+          }
+        } catch (err) {
+          // Use default state
+        }
+      }
+
+      const sel = document.getElementById('status-filter');
+      if (sel) sel.value = appState.statusFilter;
+
+      const input = document.getElementById('search-input');
+      if (input) input.value = appState.searchQuery;
+
+      renderView();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
