@@ -2463,6 +2463,53 @@ tbody tr:hover { background: var(--surface-container); }
   color: var(--on-surface-variant);
 }
 
+
+/* === KULLANILDIĞI YAZICI ÜRÜNLERİ PANELİ === */
+.used-in-bp-panel {
+  display: grid;
+  gap: var(--space-sm);
+}
+.used-in-bp-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.bp-use-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--rounded);
+  background: var(--background);
+  border: var(--hairline);
+  color: var(--on-surface);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.bp-use-pill:hover {
+  background: var(--surface-container-high);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+.bp-use-qty {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+.bp-use-printer-tag {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+}
+.pdot-backpack { background: var(--data-1); }
+.pdot-small { background: var(--data-2); }
+.pdot-medium { background: var(--data-3); }
+.pdot-large { background: var(--data-4); }
+
 /* === SADECE AĞACI YAZDIRMA (@media print) === */
 @media print {
   @page { margin: 12mm; }
@@ -4907,6 +4954,34 @@ function renderIsolatedItem(itemId) {
   }
   html += `</div>`;
 
+  // === BU KAYNAĞIN KULLANILDIĞI YAZICI ÜRÜNLERİ (Blueprints Köprüsü) ===
+  if (typeof window._getBlueprintsUsingMaterial === 'function') {
+    const bpMatches = window._getBlueprintsUsingMaterial(item.nameEn);
+    if (bpMatches && bpMatches.length > 0) {
+      html += `<div class="panel used-in-bp-panel">`;
+      html += `<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">`;
+      html += `<div>`;
+      html += `<span class="data-label">Yazıcı &amp; Blueprint Kullanımı</span>`;
+      html += `<h3 class="card-title" style="margin-top: 2px;">` + escapeHtml(window.tResItem(item)) + ` Kullanılan Tüm Ürünler</h3>`;
+      html += `</div>`;
+      html += `<span class="badge badge-cyan">` + bpMatches.length + ` Ürün</span>`;
+      html += `</div>`;
+      html += `<div class="used-in-bp-list">`;
+      bpMatches.forEach(function (bp) {
+        const safeName = escapeHtml(bp.name).replace(/'/g, `&#39;`);
+        const pLabel = window.APP_LANG === 'en' ? bp.printerNameEn : bp.printerNameTr;
+        html += `<button type="button" class="bp-use-pill" title="` + escapeHtml(bp.name) + ` (` + escapeHtml(pLabel) + `) — Yazıcılar sekmesinde aç" onclick="openBlueprintItemByName('` + safeName + `')">`;
+        html += `<span class="res-dot pdot-` + bp.printer + `"></span>`;
+        html += `<span class="bp-use-qty">` + bp.qty + `×</span>`;
+        html += `<strong>` + escapeHtml(window.tBpItem(bp.name)) + `</strong>`;
+        html += `<span class="bp-use-printer-tag">` + escapeHtml(pLabel) + `</span>`;
+        html += `</button>`;
+      });
+      html += `</div>`;
+      html += `</div>`;
+    }
+  }
+
   // IF RECIPE (Crafted or Smelted)
   if (isRecipe) {
     const resolved = resolveProductionData(itemId, currentQuantity);
@@ -6266,6 +6341,48 @@ window.setViewMode = setViewMode;
 window.toggleItemUnlocked = toggleItemUnlocked;
 window.togglePrinterFilter = togglePrinterFilter;
 window._rerenderBlueprintsTab = renderAll;
+window._getBlueprintsUsingMaterial = function(materialNameEn) {
+  if (!materialNameEn) return [];
+  const target = String(materialNameEn).trim().toLowerCase();
+  const list = [];
+  for (let i = 0; i < ITEMS.length; i++) {
+    const it = ITEMS[i];
+    if (!it.materials) continue;
+    for (let m = 0; m < it.materials.length; m++) {
+      const mat = it.materials[m];
+      if (mat.name.trim().toLowerCase() === target) {
+        const p = PRINTER_MAP[it.printer];
+        list.push({
+          id: it.id,
+          name: it.name,
+          printer: it.printer,
+          printerNameTr: p ? p.nameTr : it.printer,
+          printerNameEn: p ? p.nameEn : it.printer,
+          qty: mat.qty
+        });
+        break;
+      }
+    }
+  }
+  return list;
+};
+
+window.openBlueprintItemByName = function(itemNameEn) {
+  if (!itemNameEn) return;
+  if (typeof window.switchMainTab === 'function') {
+    window.switchMainTab('blueprints');
+  }
+  appState.printer = 'all';
+  appState.unlockFilter = 'all';
+  appState.materialFilter = '';
+  appState.query = itemNameEn;
+  syncInputsFromState();
+  renderAll();
+  const searchEl = document.getElementById('search-input');
+  if (searchEl) {
+    searchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+};
 })();
 </script>
 
