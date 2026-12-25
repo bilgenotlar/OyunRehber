@@ -1905,6 +1905,349 @@ tbody tr:hover { background: var(--surface-container); }
     }
   
 
+
+/* === VISUAL DEPENDENCY TREE (DIKEY DALLI & SEMA) === */
+.tree-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.tree-view-toggle {
+  display: inline-flex;
+  background: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  padding: 2px;
+  gap: 2px;
+}
+.tree-toggle-btn {
+  min-height: 32px;
+  padding: 0 0.7rem;
+  border: none;
+  border-radius: calc(var(--rounded) - 2px);
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.tree-toggle-btn:hover {
+  color: var(--on-surface);
+}
+.tree-toggle-btn.is-active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+/* Color-coded node cards */
+.vtree-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-left: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.vtree-card:hover {
+  background: var(--surface-container-high);
+  border-color: var(--primary);
+}
+.vtree-card.cat-raw_universal { border-left-color: var(--tertiary); background: color-mix(in srgb, var(--tertiary) 7%, var(--surface-container-low)); }
+.vtree-card.cat-raw_planet { border-left-color: var(--data-3); background: color-mix(in srgb, var(--data-3) 7%, var(--surface-container-low)); }
+.vtree-card.cat-gas { border-left-color: var(--data-4); background: color-mix(in srgb, var(--data-4) 8%, var(--surface-container-low)); }
+.vtree-card.cat-smelted { border-left-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--surface-container-low)); }
+.vtree-card.cat-crafted { border-left-color: var(--on-primary-container); background: color-mix(in srgb, var(--primary) 13%, var(--surface-container-low)); }
+.vtree-card.cat-special { border-left-color: #c59cf7; background: color-mix(in srgb, #c59cf7 8%, var(--surface-container-low)); }
+.vtree-card.is-root {
+  border-color: var(--primary);
+  border-left-width: 4px;
+  background: var(--primary-container);
+}
+
+.vtree-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.vtree-title-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.vtree-title-btn:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.vtree-sub {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.82rem;
+  color: var(--on-surface-variant);
+}
+.vtree-qty {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--rounded-full);
+  background: var(--background);
+  border: var(--hairline-strong);
+  color: var(--primary);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.vtree-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.vtree-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--rounded);
+  background: var(--background);
+  border: var(--hairline);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.vtree-badge-planet {
+  color: var(--tertiary);
+  border-color: var(--sage-border);
+  background: var(--sage-tint);
+}
+.vtree-badge-gas {
+  color: var(--data-4);
+  border-color: var(--coral-border);
+  background: var(--coral-tint);
+}
+
+/* Mode 1: Vertical Branched Tree (L & T Connectors) */
+.vtree-list, .vtree-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.vtree-list ul {
+  margin-left: 1.15rem;
+  padding-left: 1.25rem;
+  margin-top: 0.45rem;
+  position: relative;
+}
+.vtree-list ul > li {
+  position: relative;
+  padding-top: 0.45rem;
+}
+.vtree-list ul > li:first-child {
+  padding-top: 0.15rem;
+}
+/* Vertical trunk */
+.vtree-list ul > li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1.25rem;
+  border-left: 2px solid var(--outline);
+}
+.vtree-list ul > li:last-child::before {
+  height: 1.55rem;
+  bottom: auto;
+}
+/* Horizontal branch */
+.vtree-list ul > li::after {
+  content: '';
+  position: absolute;
+  top: 1.55rem;
+  left: -1.25rem;
+  width: 1.2rem;
+  border-top: 2px solid var(--outline);
+}
+
+/* Mode 2: Top-Down Org Chart Diagram */
+.orgtree-scroll {
+  overflow-x: auto;
+  padding: 0.75rem 0.25rem 1rem;
+}
+.orgtree {
+  display: flex;
+  justify-content: center;
+  min-width: max-content;
+}
+.orgtree ul {
+  padding-top: 22px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+.orgtree > ul {
+  padding-top: 0;
+}
+.orgtree li {
+  text-align: center;
+  list-style-type: none;
+  position: relative;
+  padding: 22px 8px 0 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.orgtree > ul > li {
+  padding-top: 0;
+}
+/* Horizontal connectors */
+.orgtree li::before, .orgtree li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 50%;
+  border-top: 2px solid var(--outline);
+  width: 50%;
+  height: 22px;
+}
+.orgtree li::after {
+  right: auto;
+  left: 50%;
+  border-left: 2px solid var(--outline);
+}
+.orgtree li:only-child::after, .orgtree li:only-child::before {
+  display: none;
+}
+.orgtree li:only-child {
+  padding-top: 0;
+}
+.orgtree li:first-child::before, .orgtree li:last-child::after {
+  border: 0 none;
+}
+.orgtree li:last-child::before {
+  border-right: 2px solid var(--outline);
+  border-radius: 0 6px 0 0;
+}
+.orgtree li:first-child::after {
+  border-radius: 6px 0 0 0;
+}
+.orgtree ul ul::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-left: 2px solid var(--outline);
+  width: 0;
+  height: 22px;
+}
+.orgtree .vtree-card {
+  min-width: 170px;
+  max-width: 220px;
+  text-align: left;
+}
+
+
+/* Inline recipe formula line inside dependency tree cards */
+.vtree-recipe-line {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--on-primary-container);
+  background: color-mix(in srgb, var(--primary) 10%, var(--background));
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  border-radius: calc(var(--rounded) - 2px);
+  padding: 2px 7px;
+  line-height: 1.35;
+}
+.vtree-recipe-line.is-gas {
+  color: var(--data-4);
+  background: var(--coral-tint);
+  border-color: var(--coral-border);
+}
+.vtree-recipe-line.is-raw {
+  color: var(--tertiary);
+  background: var(--sage-tint);
+  border-color: var(--sage-border);
+}
+
+/* Breadcrumb / Back navigation history */
+.iso-history-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.iso-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0 0.85rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--primary);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.iso-back-btn:hover {
+  background: color-mix(in srgb, var(--primary) 28%, var(--primary-container));
+  transform: translateY(-1px);
+}
+.iso-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+}
+.iso-crumb-btn {
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  color: var(--primary);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.iso-crumb-btn:hover {
+  background: var(--surface-container-high);
+  text-decoration: underline;
+}
+.iso-crumb-current {
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
 /* === UNIFIED TOP TAB BAR === */
 .unified-nav-bar {
   position: sticky;
@@ -3728,6 +4071,7 @@ let currentLayerFilter = `all`;
 let currentIsolatedId = null;
 let currentIsolatedType = null; // 'item' | 'planet'
 let currentQuantity = 1;
+let navigationHistory = []; // Array of { type: 'item'|'planet', id: string, qty: number }
 
 function normalizeText(str) {
   if (!str) return ``;
@@ -4032,20 +4376,102 @@ function isolateFirstMatch() {
   }
 }
 
-function selectItem(itemId) {
-  const item = getItemById(itemId);
-  if (!item) return;
-  const input = document.getElementById(`omni-search`);
-  if (input) input.value = item.nameTr;
-  isolateItem(itemId, true);
+function pushHistoryIfNeeded() {
+  if (currentIsolatedId && currentIsolatedType) {
+    const last = navigationHistory[navigationHistory.length - 1];
+    if (!last || last.id !== currentIsolatedId || last.type !== currentIsolatedType) {
+      navigationHistory.push({ type: currentIsolatedType, id: currentIsolatedId, qty: currentQuantity });
+    }
+  }
 }
 
-function selectPlanet(planetId) {
+window.goBackIsolated = function() {
+  if (navigationHistory.length === 0) {
+    resetToFullGuide();
+    return;
+  }
+  const prev = navigationHistory.pop();
+  const input = document.getElementById(`omni-search`);
+  if (prev.type === `planet`) {
+    const p = getPlanetById(prev.id);
+    if (input && p) input.value = p.nameTr;
+    isolatePlanet(prev.id, true, true);
+  } else {
+    const it = getItemById(prev.id);
+    if (input && it) input.value = window.tResItem(it);
+    currentQuantity = prev.qty || 1;
+    isolateItem(prev.id, true, true, prev.qty || 1);
+  }
+};
+
+window.jumpToHistoryIndex = function(idx) {
+  if (idx < 0 || idx >= navigationHistory.length) return;
+  const target = navigationHistory[idx];
+  navigationHistory = navigationHistory.slice(0, idx);
+  const input = document.getElementById(`omni-search`);
+  if (target.type === `planet`) {
+    const p = getPlanetById(target.id);
+    if (input && p) input.value = p.nameTr;
+    isolatePlanet(target.id, true, true);
+  } else {
+    const it = getItemById(target.id);
+    if (input && it) input.value = window.tResItem(it);
+    isolateItem(target.id, true, true, target.qty || 1);
+  }
+};
+
+function getHistoryLabel(entry) {
+  if (entry.type === `planet`) {
+    const p = getPlanetById(entry.id);
+    return p ? p.nameTr : entry.id;
+  }
+  const it = getItemById(entry.id);
+  return it ? window.tResItem(it) : entry.id;
+}
+
+function renderIsoNavBarHtml(currentLabel, rightControlsHtml) {
+  let html = `<div class="isolated-bar">`;
+  html += `<div class="iso-history-bar">`;
+  html += `<button type="button" class="btn btn-secondary" onclick="resetToFullGuide()">← Tam Rehber</button>`;
+  if (navigationHistory.length > 0) {
+    const prev = navigationHistory[navigationHistory.length - 1];
+    html += `<button type="button" class="iso-back-btn" onclick="goBackIsolated()">‹ Önceki: ` + escapeHtml(getHistoryLabel(prev)) + `</button>`;
+    html += `<nav class="iso-breadcrumb" aria-label="Gezinme geçmişi">`;
+    navigationHistory.forEach(function(h, idx) {
+      html += `<button type="button" class="iso-crumb-btn" onclick="jumpToHistoryIndex(` + idx + `)">` + escapeHtml(getHistoryLabel(h)) + `</button>`;
+      html += `<span aria-hidden="true">›</span>`;
+    });
+    html += `<span class="iso-crumb-current">` + escapeHtml(currentLabel) + `</span>`;
+    html += `</nav>`;
+  } else {
+    html += `<span class="data-label">İzole Görünüm // ` + escapeHtml(currentLabel) + `</span>`;
+  }
+  html += `</div>`;
+  if (rightControlsHtml) html += rightControlsHtml;
+  html += `</div>`;
+  return html;
+}
+
+function selectItem(itemId, skipHistory) {
+  const item = getItemById(itemId);
+  if (!item) return;
+  if (!skipHistory && (currentIsolatedId !== itemId || currentIsolatedType !== `item`)) {
+    pushHistoryIfNeeded();
+  }
+  const input = document.getElementById(`omni-search`);
+  if (input) input.value = window.tResItem(item);
+  isolateItem(itemId, true, true);
+}
+
+function selectPlanet(planetId, skipHistory) {
   const planet = getPlanetById(planetId);
   if (!planet) return;
+  if (!skipHistory && (currentIsolatedId !== planetId || currentIsolatedType !== `planet`)) {
+    pushHistoryIfNeeded();
+  }
   const input = document.getElementById(`omni-search`);
   if (input) input.value = planet.nameTr;
-  isolatePlanet(planetId, true);
+  isolatePlanet(planetId, true, true);
 }
 
 function setIsolatedQuantity(qty) {
@@ -4059,6 +4485,7 @@ function resetToFullGuide() {
   currentIsolatedId = null;
   currentIsolatedType = null;
   currentQuantity = 1;
+  navigationHistory = [];
 
   const input = document.getElementById(`omni-search`);
   const resultsBox = document.getElementById(`search-results-box`);
@@ -4093,10 +4520,13 @@ function updateQuickChipHighlights(activeId) {
   });
 }
 
-function isolateItem(itemId, hideSuggestions) {
+function isolateItem(itemId, hideSuggestions, skipHistory, customQty) {
+  if (!skipHistory && (currentIsolatedId !== itemId || currentIsolatedType !== `item`)) {
+    pushHistoryIfNeeded();
+  }
   currentIsolatedId = itemId;
   currentIsolatedType = `item`;
-  currentQuantity = 1;
+  currentQuantity = customQty || 1;
 
   const clearBtn = document.getElementById(`clear-search-btn`);
   const resultsBox = document.getElementById(`search-results-box`);
@@ -4113,7 +4543,10 @@ function isolateItem(itemId, hideSuggestions) {
   window.scrollTo({ top: 0, behavior: `smooth` });
 }
 
-function isolatePlanet(planetId, hideSuggestions) {
+function isolatePlanet(planetId, hideSuggestions, skipHistory) {
+  if (!skipHistory && (currentIsolatedId !== planetId || currentIsolatedType !== `planet`)) {
+    pushHistoryIfNeeded();
+  }
   currentIsolatedId = planetId;
   currentIsolatedType = `planet`;
 
@@ -4163,23 +4596,84 @@ function renderLocationDetailsHtml(item) {
   return ``;
 }
 
-function renderDepTreeHtml(node) {
-  if (!node) return ``;
+let currentTreeViewMode = (typeof window !== 'undefined' && window.innerWidth >= 900) ? 'org' : 'vertical';
+
+window.setTreeViewMode = function(mode) {
+  currentTreeViewMode = mode === 'org' ? 'org' : 'vertical';
+  if (currentIsolatedType === 'item' && currentIsolatedId) {
+    renderIsolatedItem(currentIsolatedId);
+  }
+};
+
+function getBestPlanetHint(item) {
+  if (!item) return null;
+  if (item.category === 'gas' && Array.isArray(item.planetScope) && item.planetScope.length > 0) {
+    const sorted = item.planetScope.slice().sort(function(a, b) { return (b.ppu || 0) - (a.ppu || 0); });
+    const p = getPlanetById(sorted[0].planetId);
+    return { text: (p ? p.nameTr : sorted[0].planetId) + ' · ' + sorted[0].ppu + ' PPU', isGas: true };
+  }
+  if (item.category === 'raw_planet' && Array.isArray(item.planetScope) && item.planetScope.length > 0) {
+    const names = item.planetScope.map(function(s) {
+      const p = getPlanetById(s.planetId);
+      return p ? p.nameTr : s.planetId;
+    }).join(' / ');
+    return { text: names, isGas: false };
+  }
+  if (item.category === 'raw_universal') {
+    if (item.soilCentrifuge) {
+      return { text: 'Santrifüj: ' + item.soilCentrifuge.yield + ' adet', isGas: false };
+    }
+    return { text: 'Tüm Gezegenler', isGas: false };
+  }
+  return null;
+}
+
+function renderDepTreeNodeCardHtml(node, isRoot) {
   const item = node.item;
   const deviceLabel = item.device ? item.device : item.categoryLabelTr;
-  let html = `<li>`;
-  html += `<div class="tree-node">`;
-  html += `<div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">`;
-  html += `<span class="res-dot dot-` + item.category + `"></span>`;
-  html += `<button type="button" class="res-pill" onclick="selectItem('` + item.id + `')"><strong>` + node.qty + `× ` + escapeHtml(window.tResItem(item)) + `</strong> <span style="color: var(--on-surface-variant);">(` + escapeHtml(window.APP_LANG === 'en' ? item.nameTr : item.nameEn) + `)</span></button>`;
-  html += `</div>`;
-  html += `<span class="data-label">` + escapeHtml(deviceLabel) + `</span>`;
-  html += `</div>`;
+  const secName = window.APP_LANG === 'en' ? item.nameTr : item.nameEn;
+  const hint = getBestPlanetHint(item);
 
+  let html = `<div class="vtree-card cat-` + item.category + (isRoot ? ` is-root` : ``) + `">`;
+  html += `<div class="vtree-card-top">`;
+  html += `<button type="button" class="vtree-title-btn" onclick="selectItem('` + item.id + `')">`;
+  html += `<span class="res-dot dot-` + item.category + `"></span>`;
+  html += `<span>` + escapeHtml(window.tResItem(item)) + ` <span class="vtree-sub">(` + escapeHtml(secName) + `)</span></span>`;
+  html += `</button>`;
+  html += `<span class="vtree-qty">` + node.qty + `×</span>`;
+  html += `</div>`;
+  // Inline acquisition / recipe formula line so user sees HOW each node is obtained without clicking
+  if (item.recipe && item.recipe.length > 0) {
+    const parts = item.recipe.map(function (ing) {
+      const ingItem = getItemById(ing.id);
+      return (ing.qty * node.qty) + `× ` + (ingItem ? window.tResItem(ingItem) : ing.id);
+    });
+    html += `<div class="vtree-recipe-line">` + escapeHtml(parts.join(` + `)) + ` → ` + node.qty + `× ` + escapeHtml(window.tResItem(item)) + `</div>`;
+  } else if (item.category === `gas` && hint) {
+    html += `<div class="vtree-recipe-line is-gas">Gaz Toplanır: ` + escapeHtml(hint.text) + `</div>`;
+  } else if (item.category === `raw_universal` && item.soilCentrifuge) {
+    html += `<div class="vtree-recipe-line is-raw">Toprak Santrifüjü: ` + item.soilCentrifuge.canisters + ` Toprak → ` + item.soilCentrifuge.yield + ` adet (veya Yüzey/Mağara)</div>`;
+  } else if (item.layerSummaryTr) {
+    html += `<div class="vtree-recipe-line is-raw">` + escapeHtml(item.layerSummaryTr) + `</div>`;
+  }
+  html += `<div class="vtree-meta">`;
+  html += `<span class="vtree-badge">` + escapeHtml(deviceLabel) + `</span>`;
+  if (hint) {
+    html += `<span class="vtree-badge ` + (hint.isGas ? `vtree-badge-gas` : `vtree-badge-planet`) + `">` + escapeHtml(hint.text) + `</span>`;
+  }
+  html += `</div>`;
+  html += `</div>`;
+  return html;
+}
+
+function renderDepTreeHtml(node, isRoot) {
+  if (!node) return ``;
+  let html = `<li>`;
+  html += renderDepTreeNodeCardHtml(node, Boolean(isRoot));
   if (node.children && node.children.length > 0) {
     html += `<ul>`;
     node.children.forEach(function (ch) {
-      html += renderDepTreeHtml(ch);
+      html += renderDepTreeHtml(ch, false);
     });
     html += `</ul>`;
   }
@@ -4197,22 +4691,18 @@ function renderIsolatedItem(itemId) {
 
   let html = ``;
 
-  // Top Back Navigation Bar
-  html += `<div class="isolated-bar">`;
-  html += `<div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">`;
-  html += `<button type="button" class="btn btn-secondary" onclick="resetToFullGuide()">← Tam Rehbere Dön</button>`;
-  html += `<span class="data-label">İzole Görünüm // ` + escapeHtml(item.categoryLabelTr) + `</span>`;
-  html += `</div>`;
+  // Top Back Navigation Bar with History Breadcrumb
+  let qtyHtml = ``;
   if (isRecipe) {
-    html += `<div class="qty-controls" role="group" aria-label="Üretim miktarı seçici">`;
-    html += `<span class="data-label">Hedef Miktar:</span>`;
+    qtyHtml += `<div class="qty-controls" role="group" aria-label="Üretim miktarı seçici">`;
+    qtyHtml += `<span class="data-label">Hedef Miktar:</span>`;
     [1, 2, 4, 8].forEach(function (q) {
       const activeCls = currentQuantity === q ? ` is-active` : ``;
-      html += `<button type="button" class="qty-btn` + activeCls + `" onclick="setIsolatedQuantity(` + q + `)">` + q + `×</button>`;
+      qtyHtml += `<button type="button" class="qty-btn` + activeCls + `" onclick="setIsolatedQuantity(` + q + `)">` + q + `×</button>`;
     });
-    html += `</div>`;
+    qtyHtml += `</div>`;
   }
-  html += `</div>`;
+  html += renderIsoNavBarHtml(window.tResItem(item), qtyHtml);
 
   // Hero Summary Panel
   html += `<div class="panel" style="display: grid; gap: var(--space-md);">`;
@@ -4348,8 +4838,18 @@ function renderIsolatedItem(itemId) {
     // Split
     html += `<div class="isolated-split">`;
     html += `<div class="panel" style="display: grid; gap: var(--space-md);">`;
+    html += `<div class="tree-header-row">`;
     html += `<div><span class="data-label">Hiyerarşik Bağımlılık Ağacı</span><h3 class="card-title">Bileşen Kırılımı (Tıklanabilir)</h3></div>`;
-    html += `<ul class="dep-tree">` + renderDepTreeHtml(resolved.tree) + `</ul>`;
+    html += `<div class="tree-view-toggle" role="group" aria-label="Ağaç görünüm modu">`;
+    html += `<button type="button" class="tree-toggle-btn` + (currentTreeViewMode === 'vertical' ? ' is-active' : '') + `" onclick="setTreeViewMode('vertical')">Dikey</button>`;
+    html += `<button type="button" class="tree-toggle-btn` + (currentTreeViewMode === 'org' ? ' is-active' : '') + `" onclick="setTreeViewMode('org')">Şema</button>`;
+    html += `</div>`;
+    html += `</div>`;
+    if (currentTreeViewMode === 'org') {
+      html += `<div class="orgtree-scroll"><div class="orgtree"><ul>` + renderDepTreeHtml(resolved.tree, true) + `</ul></div></div>`;
+    } else {
+      html += `<ul class="vtree-list">` + renderDepTreeHtml(resolved.tree, true) + `</ul>`;
+    }
     html += `</div>`;
 
     html += `<div style="display: grid; gap: var(--space-lg);">`;
@@ -4442,12 +4942,7 @@ function renderIsolatedPlanet(planetId) {
   const diffBadge = p.difficultyGroup === `easy` ? `badge-sage` : (p.difficultyGroup === `medium` ? `badge-amber` : `badge-coral`);
 
   let html = ``;
-  html += `<div class="isolated-bar">`;
-  html += `<div style="display: flex; align-items: center; gap: var(--space-sm);">`;
-  html += `<button type="button" class="btn btn-secondary" onclick="resetToFullGuide()">← Tam Rehbere Dön</button>`;
-  html += `<span class="data-label">Gezegen Dosyası // ` + escapeHtml(p.typeTr) + `</span>`;
-  html += `</div>`;
-  html += `</div>`;
+  html += renderIsoNavBarHtml(p.nameTr, ``);
 
   html += `<div class="panel" style="display: grid; gap: var(--space-lg);">`;
   html += `<div class="isolated-hero">`;
