@@ -2427,6 +2427,105 @@ tbody tr:hover { background: var(--surface-container); }
   }
 }
 
+
+/* === AĞAÇ CHECK İŞARETİ VE DURUMU === */
+.vtree-check-btn {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 6px;
+  border: 1.5px solid var(--outline);
+  background: var(--background);
+  color: transparent;
+  cursor: pointer;
+  transition: all var(--dur-micro) var(--ease-out);
+}
+.vtree-check-btn:hover {
+  border-color: var(--tertiary);
+}
+.vtree-card.is-done {
+  opacity: 0.55;
+  border-color: var(--tertiary) !important;
+  border-left-color: var(--tertiary) !important;
+  background: color-mix(in srgb, var(--tertiary) 8%, var(--surface-container-low)) !important;
+}
+.vtree-card.is-done .vtree-check-btn {
+  background: var(--tertiary);
+  border-color: var(--tertiary);
+  color: #081214;
+}
+.vtree-card.is-done .vtree-title-btn span {
+  text-decoration: line-through;
+  color: var(--on-surface-variant);
+}
+
+/* === SADECE AĞACI YAZDIRMA (@media print) === */
+@media print {
+  @page { margin: 12mm; }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #printable-dep-tree,
+  #printable-dep-tree * {
+    visibility: visible;
+  }
+  #printable-dep-tree {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    background: #ffffff !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  #printable-dep-tree .tree-view-toggle,
+  #printable-dep-tree .vtree-print-hide {
+    display: none !important;
+  }
+  #printable-dep-tree .vtree-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #999 !important;
+    border-left: 3px solid #333 !important;
+    break-inside: avoid;
+  }
+  #printable-dep-tree .vtree-title-btn,
+  #printable-dep-tree .vtree-sub,
+  #printable-dep-tree .vtree-recipe-line,
+  #printable-dep-tree .vtree-badge,
+  #printable-dep-tree .vtree-qty,
+  #printable-dep-tree .card-title,
+  #printable-dep-tree .data-label {
+    color: #111111 !important;
+    background: #f4f4f4 !important;
+    border-color: #bbb !important;
+  }
+  #printable-dep-tree .vtree-card.is-done .vtree-check-btn {
+    background: #111111 !important;
+    color: #ffffff !important;
+    border-color: #111111 !important;
+  }
+  #printable-dep-tree .orgtree-scroll {
+    overflow: visible !important;
+  }
+  #printable-dep-tree .orgtree li::before,
+  #printable-dep-tree .orgtree li::after,
+  #printable-dep-tree .orgtree ul ul::before,
+  #printable-dep-tree .vtree-list ul > li::before,
+  #printable-dep-tree .vtree-list ul > li::after {
+    border-color: #555 !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4630,6 +4729,36 @@ function renderLocationDetailsHtml(item) {
 
 let currentTreeViewMode = (typeof window !== 'undefined' && window.innerWidth >= 900) ? 'org' : 'vertical';
 
+const TREE_DONE_KEY = 'astroneer_tree_done_v1';
+let treeDoneMap = {};
+try {
+  treeDoneMap = JSON.parse(localStorage.getItem(TREE_DONE_KEY) || '{}');
+} catch (e) { treeDoneMap = {}; }
+
+window.toggleTreeNodeDone = function(rootId, nodeKey, ev) {
+  if (ev) ev.stopPropagation();
+  const fullKey = rootId + '::' + nodeKey;
+  if (treeDoneMap[fullKey]) {
+    delete treeDoneMap[fullKey];
+  } else {
+    treeDoneMap[fullKey] = true;
+  }
+  try { localStorage.setItem(TREE_DONE_KEY, JSON.stringify(treeDoneMap)); } catch (e) {}
+  if (currentIsolatedType === 'item' && currentIsolatedId) {
+    renderIsolatedItem(currentIsolatedId);
+  }
+};
+
+window.clearTreeDoneForCurrent = function() {
+  if (!currentIsolatedId) return;
+  const prefix = currentIsolatedId + '::';
+  Object.keys(treeDoneMap).forEach(function(k) {
+    if (k.indexOf(prefix) === 0) delete treeDoneMap[k];
+  });
+  try { localStorage.setItem(TREE_DONE_KEY, JSON.stringify(treeDoneMap)); } catch (e) {}
+  renderIsolatedItem(currentIsolatedId);
+};
+
 window.setTreeViewMode = function(mode) {
   currentTreeViewMode = mode === 'org' ? 'org' : 'vertical';
   if (currentIsolatedType === 'item' && currentIsolatedId) {
@@ -4660,21 +4789,28 @@ function getBestPlanetHint(item) {
   return null;
 }
 
-function renderDepTreeNodeCardHtml(node, isRoot) {
+function renderDepTreeNodeCardHtml(node, isRoot, pathKey) {
   const item = node.item;
   const deviceLabel = item.device ? item.device : item.categoryLabelTr;
   const secName = window.APP_LANG === 'en' ? item.nameTr : item.nameEn;
   const hint = getBestPlanetHint(item);
+  const fullKey = currentIsolatedId + '::' + pathKey;
+  const isDone = Boolean(treeDoneMap[fullKey]);
 
-  let html = `<div class="vtree-card cat-` + item.category + (isRoot ? ` is-root` : ``) + `">`;
+  let html = `<div class="vtree-card cat-` + item.category + (isRoot ? ` is-root` : ``) + (isDone ? ` is-done` : ``) + `">`;
   html += `<div class="vtree-card-top">`;
+  html += `<div style="display:flex; align-items:center; gap:0.45rem; min-width:0;">`;
+  html += `<button type="button" class="vtree-check-btn" aria-pressed="` + (isDone ? `true` : `false`) + `" title="Tamamlandı olarak işaretle" onclick="toggleTreeNodeDone('` + currentIsolatedId + `', '` + pathKey + `', event)">`;
+  html += `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+  html += `</button>`;
   html += `<button type="button" class="vtree-title-btn" onclick="selectItem('` + item.id + `')">`;
   html += `<span class="res-dot dot-` + item.category + `"></span>`;
   html += `<span>` + escapeHtml(window.tResItem(item)) + ` <span class="vtree-sub">(` + escapeHtml(secName) + `)</span></span>`;
   html += `</button>`;
+  html += `</div>`;
   html += `<span class="vtree-qty">` + node.qty + `×</span>`;
   html += `</div>`;
-  // Inline acquisition / recipe formula line so user sees HOW each node is obtained without clicking
+
   if (item.recipe && item.recipe.length > 0) {
     const parts = item.recipe.map(function (ing) {
       const ingItem = getItemById(ing.id);
@@ -4698,14 +4834,15 @@ function renderDepTreeNodeCardHtml(node, isRoot) {
   return html;
 }
 
-function renderDepTreeHtml(node, isRoot) {
+function renderDepTreeHtml(node, isRoot, pathKey) {
   if (!node) return ``;
+  const currentKey = pathKey || node.item.id;
   let html = `<li>`;
-  html += renderDepTreeNodeCardHtml(node, Boolean(isRoot));
+  html += renderDepTreeNodeCardHtml(node, Boolean(isRoot), currentKey);
   if (node.children && node.children.length > 0) {
     html += `<ul>`;
-    node.children.forEach(function (ch) {
-      html += renderDepTreeHtml(ch, false);
+    node.children.forEach(function (ch, idx) {
+      html += renderDepTreeHtml(ch, false, currentKey + `/` + ch.item.id + `_` + idx);
     });
     html += `</ul>`;
   }
@@ -4869,12 +5006,14 @@ function renderIsolatedItem(itemId) {
 
     // Split
     html += `<div class="isolated-split-stacked">`;
-    html += `<div class="panel" style="display: grid; gap: var(--space-md);">`;
+    html += `<div id="printable-dep-tree" class="panel" style="display: grid; gap: var(--space-md);">`;
     html += `<div class="tree-header-row">`;
     html += `<div><span class="data-label">Hiyerarşik Bağımlılık Ağacı</span><h3 class="card-title">Bileşen Kırılımı (Tıklanabilir)</h3></div>`;
     html += `<div class="tree-view-toggle" role="group" aria-label="Ağaç görünüm modu">`;
     html += `<button type="button" class="tree-toggle-btn` + (currentTreeViewMode === 'vertical' ? ' is-active' : '') + `" onclick="setTreeViewMode('vertical')">Dikey</button>`;
     html += `<button type="button" class="tree-toggle-btn` + (currentTreeViewMode === 'org' ? ' is-active' : '') + `" onclick="setTreeViewMode('org')">Şema</button>`;
+    html += `<button type="button" class="tree-toggle-btn vtree-print-hide" onclick="clearTreeDoneForCurrent()">İşaretleri Temizle</button>`;
+    html += `<button type="button" class="tree-toggle-btn vtree-print-hide" onclick="window.print()">Yazdır</button>`;
     html += `</div>`;
     html += `</div>`;
     if (currentTreeViewMode === 'org') {
