@@ -679,6 +679,20 @@ a:hover { text-decoration: underline; }
   align-items: start;
 }
 
+.isolated-split-stacked {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.isolated-summary-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
 .dep-tree {
   list-style: none;
   margin: 0;
@@ -2092,7 +2106,25 @@ tbody tr:hover { background: var(--surface-container); }
 /* Mode 2: Top-Down Org Chart Diagram */
 .orgtree-scroll {
   overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
   padding: 0.75rem 0.25rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline) var(--background);
+}
+.orgtree-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.orgtree-scroll::-webkit-scrollbar-track {
+  background: var(--background);
+  border-radius: 9999px;
+}
+.orgtree-scroll::-webkit-scrollbar-thumb {
+  background: var(--outline);
+  border-radius: 9999px;
+}
+.orgtree-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }
 .orgtree {
   display: flex;
@@ -4836,7 +4868,7 @@ function renderIsolatedItem(itemId) {
     html += `</div>`;
 
     // Split
-    html += `<div class="isolated-split">`;
+    html += `<div class="isolated-split-stacked">`;
     html += `<div class="panel" style="display: grid; gap: var(--space-md);">`;
     html += `<div class="tree-header-row">`;
     html += `<div><span class="data-label">Hiyerarşik Bağımlılık Ağacı</span><h3 class="card-title">Bileşen Kırılımı (Tıklanabilir)</h3></div>`;
@@ -4852,7 +4884,7 @@ function renderIsolatedItem(itemId) {
     }
     html += `</div>`;
 
-    html += `<div style="display: grid; gap: var(--space-lg);">`;
+    html += `<div class="isolated-summary-row">`;
     html += `<div class="panel" style="display: grid; gap: var(--space-md);">`;
     html += `<div><span class="data-label">` + currentQuantity + `× ` + escapeHtml(window.tResItem(item)) + ` İçin</span><h3 class="card-title">Toplam Ham Madde İhtiyacı</h3></div>`;
     html += `<div class="summary-list">`;
